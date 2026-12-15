@@ -99,22 +99,24 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
 .tags button.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
 .tags .dot{width:8px;height:8px;border-radius:50%}
 
-/* Blox Fruits + mũi tên xổ xuống */
-.tag-group{position:relative;display:inline-flex;align-items:stretch;border-radius:var(--r-pill);color:var(--text-2);background:var(--glass);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
-.tag-group:hover{background:var(--glass-2);color:var(--text)}
-.tag-group.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
-.tags .tag-group .tag-main,.tags .tag-group .tag-caret{background:transparent;border:0;color:inherit}
-.tags .tag-group .tag-main:hover,.tags .tag-group .tag-caret:hover{background:transparent;color:inherit}
-.tags .tag-group .tag-main{padding:9px 8px 9px 16px;border-radius:var(--r-pill) 0 0 var(--r-pill)}
-.tags .tag-group .tag-caret{padding:0 14px 0 6px;display:grid;place-items:center;border-radius:0 var(--r-pill) var(--r-pill) 0}
-.tag-caret svg{transition:transform .2s}
-.tag-caret.open svg{transform:rotate(180deg)}
+/* Tab Blox Fruits có mũi tên + tab con */
+.tags .split{display:inline-flex;align-items:stretch;border-radius:var(--r-pill);background:var(--glass);border:1px solid var(--line);overflow:hidden;transition:background .2s,border-color .2s}
+.tags .split button{background:transparent;border:0;border-radius:0}
+.tags .split button:hover{background:rgba(255,255,255,.08)}
+.tags .split .arrow{padding:9px 12px 9px 8px;gap:0}
+.tags .split .arrow svg{transition:transform .2s}
+.tags .split .arrow.open svg{transform:rotate(180deg)}
+.tags .split.on{background:var(--amber);border-color:var(--amber)}
+.tags .split.on button{color:var(--amber-ink)}
+.tags .split.on button:hover{background:rgba(0,0,0,.08);color:var(--amber-ink)}
 
-.submenu{position:absolute;left:0;top:calc(100% + 8px);z-index:25;min-width:180px;display:none;flex-direction:column;gap:2px;padding:6px;text-align:left;background:rgba(21,26,53,.97);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.submenu.show{display:flex}
-.submenu.right{left:auto;right:0}
-.tags .submenu button{width:100%;justify-content:flex-start;border:0;border-radius:10px;background:transparent;color:var(--text);padding:10px 14px;font-size:14px}
-.tags .submenu button:hover,.tags .submenu button.sel{background:rgba(255,197,51,.16);color:var(--amber)}
+.subtabs{display:flex;justify-content:center;gap:8px;margin:-2px 0 12px}
+.subtabs:empty{display:none}
+.subtabs button{padding:7px 14px;border-radius:var(--r-pill);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-2);background:var(--glass);border:1px solid var(--line);transition:background .2s,color .2s,transform .15s;animation:subIn .2s ease-out}
+.subtabs button:hover{background:var(--glass-2);color:var(--text)}
+.subtabs button:active{transform:scale(.96)}
+.subtabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+@keyframes subIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 .result-info{margin:0 2px 14px;color:var(--text-3);font-size:13px}
 
@@ -135,11 +137,13 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
 .body{display:flex;flex-direction:column;flex:1;padding:14px}
 .hub{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .game{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:#ffd7e8;background:rgba(255,95,162,.16);border:1px solid rgba(255,95,162,.35);padding:4px 10px;border-radius:var(--r-pill)}
-.actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr;gap:8px}
+.actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
 .btn{display:flex;align-items:center;justify-content:center;padding:10px 8px;border-radius:12px;font-size:13px;font-weight:700;transition:transform .15s,filter .2s,background .2s}
 .btn:active{transform:scale(.96)}
 .btn-main{background:linear-gradient(135deg,var(--amber),#ffa62b);color:var(--amber-ink);box-shadow:0 6px 16px rgba(255,166,43,.25)}
 .btn-main:hover{filter:brightness(1.08)}
+.btn-sub{background:var(--glass-2);border:1px solid var(--line);color:var(--text)}
+.btn-sub:hover{background:rgba(255,255,255,.15)}
 
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--text-2);background:var(--glass);border:1px dashed var(--line);border-radius:var(--r-lg)}
 .empty strong{display:block;font-size:17px;color:var(--text);margin-bottom:6px}
@@ -164,8 +168,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
   .btn{padding:9px 6px;font-size:12px}
   .tags{gap:6px}
   .tags button{padding:8px 12px;font-size:12px;gap:6px}
-  .tags .tag-group .tag-main{padding:8px 6px 8px 12px}
-  .tags .tag-group .tag-caret{padding:0 12px 0 4px}
+  .tags .split .arrow{padding:8px 10px 8px 6px}
   .pagination{gap:4px}
   .pagination button{min-width:34px;height:36px;padding:0 8px;font-size:13px}
 }
@@ -229,6 +232,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
   </div>
 
   <div class="tags" id="tags"></div>
+  <div class="subtabs" id="subtabs"></div>
   <p class="result-info" id="resultInfo"></p>
   <div class="grid" id="list"></div>
   <div class="pagination" id="pagination"></div>
@@ -299,7 +303,7 @@ function fastCDN(url){
 }
 
 /* ============ Data ============ */
-/* >>> DÁN LẠI NGUYÊN DANH SÁCH SCRIPTS CŨ CỦA BẠN VÀO GIỮA DẤU [ ] NÀY (từ {id: 1, ...} đến {id: 158, ...}) <<< */
+/* >>> DÁN NGUYÊN DANH SÁCH SCRIPTS CŨ CỦA BẠN VÀO ĐÂY (từ {id: 1, ...} đến hết {id: 158, ...}) <<< */
 const SCRIPTS = [
 ];
 
@@ -311,11 +315,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cat = 'Tất Cả';
 let currentPage = 1;
-let sub = '';            // '' | 'Kaitun' | 'Farm Bounty'
-let menuOpen = false;
-const BF_SUBS = ['Kaitun', 'Farm Bounty'];
 const ITEMS_PER_PAGE = 20;
 const cats = ['Tất Cả', 'Blox Fruits', 'Attack On Titan Revolution', 'King Legacy', 'Fisch', 'Heavyweight Fishing', '99 Nights In The Forest', 'Throw Food For Animals'];
+
+/* Tab con của Blox Fruits */
+let subOpen = false, sub = null;
+const SUBS = [
+  { key: 'kaitun', label: 'Kaitun' },
+  { key: 'bounty', label: 'Farm Bounty' }
+];
 
 /* ============ Image loading ============ */
 function bindImg(img){
@@ -344,54 +352,14 @@ function primeFirstImages(count = 4){
   });
 }
 
-/* ============ Tags (có tab con của Blox Fruits) ============ */
-function renderTags(){
-  $('tags').innerHTML = cats.map((c, i) => {
-    const dot = `<span class="dot" style="background:${dotColors[i % dotColors.length]}"></span>`;
-    if (c === 'Blox Fruits') {
-      const isCat = cat === c;
-      const label = isCat && sub ? `${c} · ${sub}` : c;
-      return `
-      <div class="tag-group ${isCat ? 'on' : ''}">
-        <button class="tag-main" type="button" onclick="changeCat('${c}')">${dot}${esc(label)}</button>
-        <button class="tag-caret ${menuOpen ? 'open' : ''}" type="button" onclick="toggleMenu()"
-                aria-label="Chọn loại script Blox Fruits" aria-haspopup="true" aria-expanded="${menuOpen}">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <div class="submenu ${menuOpen ? 'show' : ''}">
-          ${BF_SUBS.map(s => `<button type="button" class="${isCat && sub === s ? 'sel' : ''}" onclick="pickSub('${s}')">${s}</button>`).join('')}
-        </div>
-      </div>`;
-    }
-    return `<button class="${c === cat ? 'on' : ''}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>`;
-  }).join('');
-}
-
-function toggleMenu(){
-  menuOpen = !menuOpen;
-  renderTags();
-  if (menuOpen) { // tránh menu bị tràn ra ngoài màn hình điện thoại
-    const m = document.querySelector('.submenu');
-    if (m && m.getBoundingClientRect().right > window.innerWidth - 8) m.classList.add('right');
-  }
-}
-
-function pickSub(s){
-  const same = cat === 'Blox Fruits' && sub === s;
-  cat = 'Blox Fruits';
-  sub = same ? '' : s;
-  menuOpen = false;
-  currentPage = 1;
-  render();
-}
-
 /* ============ Render ============ */
 function render(){
+  if (cat !== 'Blox Fruits') { subOpen = false; sub = null; }
+
   const q = $('q').value.trim().toLowerCase();
-  const activeSub = cat === 'Blox Fruits' ? sub.toLowerCase() : '';
   const filtered = SCRIPTS.filter(s =>
     (cat === 'Tất Cả' || s.c === cat) &&
-    (!activeSub || s.hub.toLowerCase().includes(activeSub)) &&
+    (!(cat === 'Blox Fruits' && sub) || s.hub.toLowerCase().includes(sub)) &&
     (!q || s.hub.toLowerCase().includes(q) || s.game.toLowerCase().includes(q))
   );
 
@@ -400,7 +368,22 @@ function render(){
   const start = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginated = filtered.slice(start, start + ITEMS_PER_PAGE);
 
-  renderTags();
+  $('tags').innerHTML = cats.map((c, i) => {
+    const dot = `<span class="dot" style="background:${dotColors[i % dotColors.length]}"></span>`;
+    if (c === 'Blox Fruits') {
+      return `<div class="split ${cat === c ? 'on' : ''}">
+        <button type="button" onclick="pickBlox()">${dot}${esc(c)}</button>
+        <button type="button" class="arrow ${subOpen ? 'open' : ''}" onclick="toggleBlox()" aria-label="Mở danh mục con Blox Fruits" aria-expanded="${subOpen}">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>`;
+    }
+    return `<button class="${c === cat ? 'on' : ''}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>`;
+  }).join('');
+
+  $('subtabs').innerHTML = subOpen
+    ? SUBS.map(t => `<button type="button" class="${sub === t.key ? 'on' : ''}" onclick="pickSub('${t.key}')">${t.label}</button>`).join('')
+    : '';
 
   $('resultInfo').textContent = filtered.length ? `${filtered.length} script` : '';
 
@@ -416,6 +399,7 @@ function render(){
         ${s.game ? `<span class="game">${esc(s.game)}</span>` : ''}
         <div class="actions">
           <a class="btn btn-main" href="${s.link}" target="_blank" rel="noopener">Link chính</a>
+          <a class="btn btn-sub" href="${s.subLink}" target="_blank" rel="noopener">Link phụ</a>
         </div>
       </div>
     </article>`).join('')
@@ -424,7 +408,7 @@ function render(){
   document.querySelectorAll('.thumb img[data-src]').forEach(img => imgObserver.observe(img));
   primeFirstImages(4);
 
-  /* Phân trang cửa sổ trượt: trang 1 → 1-5, trang 2 → 1-6, trang 3 → 2-7... */
+  /* Phân trang cửa sổ trượt */
   let pb = '';
   if (totalPages > 1) {
     const endP = Math.min(totalPages, currentPage + 4);
@@ -442,13 +426,17 @@ function render(){
   $('pagination').innerHTML = pb;
 }
 
-function changeCat(c){ cat = c; sub = ''; menuOpen = false; currentPage = 1; render(); hideSuggestions(); }
+function changeCat(c){ cat = c; currentPage = 1; render(); hideSuggestions(); }
 function changePage(p){ currentPage = p; render(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
 
-/* Đóng menu con khi bấm ra ngoài */
-document.addEventListener('click', e => {
-  if (menuOpen && !e.target.closest('.tag-group')) { menuOpen = false; renderTags(); }
-});
+function pickBlox(){ cat = 'Blox Fruits'; sub = null; subOpen = false; currentPage = 1; render(); hideSuggestions(); }
+function toggleBlox(){
+  if (cat !== 'Blox Fruits') { cat = 'Blox Fruits'; subOpen = true; }
+  else subOpen = !subOpen;
+  if (!subOpen) sub = null;
+  currentPage = 1; render(); hideSuggestions();
+}
+function pickSub(k){ sub = (sub === k) ? null : k; currentPage = 1; render(); }
 
 /* ============ Suggestions ============ */
 const inputEl = $('q');
@@ -481,7 +469,7 @@ function pickSuggestion(idx){
   const it = sugItems[idx];
   if (!it) return;
   inputEl.value = it.label;
-  cat = 'Tất Cả'; sub = ''; currentPage = 1;
+  cat = 'Tất Cả'; currentPage = 1;
   render(); hideSuggestions(); inputEl.blur();
 }
 
@@ -495,7 +483,7 @@ function highlightSuggestion(i){
 
 let renderTimeout;
 inputEl.addEventListener('input', () => {
-  if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; }
+  if (inputEl.value.trim() !== '') cat = 'Tất Cả';
   currentPage = 1;
   clearTimeout(renderTimeout);
   renderTimeout = setTimeout(render, 150);
@@ -504,7 +492,7 @@ inputEl.addEventListener('input', () => {
 
 inputEl.addEventListener('keydown', e => {
   if (!sugBox.classList.contains('show')) {
-    if (e.key === 'Enter' && inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; currentPage = 1; render(); }
+    if (e.key === 'Enter' && inputEl.value.trim() !== '') { cat = 'Tất Cả'; currentPage = 1; render(); }
     return;
   }
   if (e.key === 'ArrowDown') { e.preventDefault(); highlightSuggestion(sugActiveIdx + 1); }
@@ -512,12 +500,12 @@ inputEl.addEventListener('keydown', e => {
   else if (e.key === 'Enter') {
     e.preventDefault();
     if (sugActiveIdx >= 0) pickSuggestion(sugActiveIdx);
-    else { if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; currentPage = 1; render(); } hideSuggestions(); }
+    else { if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; currentPage = 1; render(); } hideSuggestions(); }
   } else if (e.key === 'Escape') hideSuggestions();
 });
 
 $('go').addEventListener('click', () => {
-  if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; }
+  if (inputEl.value.trim() !== '') cat = 'Tất Cả';
   currentPage = 1; render(); hideSuggestions();
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
