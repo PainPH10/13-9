@@ -99,6 +99,23 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
 .tags button.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
 .tags .dot{width:8px;height:8px;border-radius:50%}
 
+/* Blox Fruits + mũi tên xổ xuống */
+.tag-group{position:relative;display:inline-flex;align-items:stretch;border-radius:var(--r-pill);color:var(--text-2);background:var(--glass);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s}
+.tag-group:hover{background:var(--glass-2);color:var(--text)}
+.tag-group.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.tags .tag-group .tag-main,.tags .tag-group .tag-caret{background:transparent;border:0;color:inherit}
+.tags .tag-group .tag-main:hover,.tags .tag-group .tag-caret:hover{background:transparent;color:inherit}
+.tags .tag-group .tag-main{padding:9px 8px 9px 16px;border-radius:var(--r-pill) 0 0 var(--r-pill)}
+.tags .tag-group .tag-caret{padding:0 14px 0 6px;display:grid;place-items:center;border-radius:0 var(--r-pill) var(--r-pill) 0}
+.tag-caret svg{transition:transform .2s}
+.tag-caret.open svg{transform:rotate(180deg)}
+
+.submenu{position:absolute;left:0;top:calc(100% + 8px);z-index:25;min-width:180px;display:none;flex-direction:column;gap:2px;padding:6px;text-align:left;background:rgba(21,26,53,.97);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.submenu.show{display:flex}
+.submenu.right{left:auto;right:0}
+.tags .submenu button{width:100%;justify-content:flex-start;border:0;border-radius:10px;background:transparent;color:var(--text);padding:10px 14px;font-size:14px}
+.tags .submenu button:hover,.tags .submenu button.sel{background:rgba(255,197,51,.16);color:var(--amber)}
+
 .result-info{margin:0 2px 14px;color:var(--text-3);font-size:13px}
 
 /* Cards */
@@ -118,13 +135,11 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
 .body{display:flex;flex-direction:column;flex:1;padding:14px}
 .hub{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .game{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:#ffd7e8;background:rgba(255,95,162,.16);border:1px solid rgba(255,95,162,.35);padding:4px 10px;border-radius:var(--r-pill)}
-.actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
+.actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1fr;gap:8px}
 .btn{display:flex;align-items:center;justify-content:center;padding:10px 8px;border-radius:12px;font-size:13px;font-weight:700;transition:transform .15s,filter .2s,background .2s}
 .btn:active{transform:scale(.96)}
 .btn-main{background:linear-gradient(135deg,var(--amber),#ffa62b);color:var(--amber-ink);box-shadow:0 6px 16px rgba(255,166,43,.25)}
 .btn-main:hover{filter:brightness(1.08)}
-.btn-sub{background:var(--glass-2);border:1px solid var(--line);color:var(--text)}
-.btn-sub:hover{background:rgba(255,255,255,.15)}
 
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--text-2);background:var(--glass);border:1px dashed var(--line);border-radius:var(--r-lg)}
 .empty strong{display:block;font-size:17px;color:var(--text);margin-bottom:6px}
@@ -149,6 +164,8 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
   .btn{padding:9px 6px;font-size:12px}
   .tags{gap:6px}
   .tags button{padding:8px 12px;font-size:12px;gap:6px}
+  .tags .tag-group .tag-main{padding:8px 6px 8px 12px}
+  .tags .tag-group .tag-caret{padding:0 12px 0 4px}
   .pagination{gap:4px}
   .pagination button{min-width:34px;height:36px;padding:0 8px;font-size:13px}
 }
@@ -178,7 +195,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
   <button class="player" id="playerWidget" type="button" onclick="manualPlayTrigger()" aria-label="Bật hoặc tắt nhạc nền">
     <span class="play-btn" id="iconBadge">▶</span>
     <span class="player-info">
-      <span class="player-title">精卫 - Ge Shi Mix</span>
+      <span class="player-title">Người Im Lặng Gặp Người Hay Nói</span>
       <span class="player-sub" id="audioStatus">Chạm 1 lần để bật nhạc</span>
     </span>
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -282,161 +299,8 @@ function fastCDN(url){
 }
 
 /* ============ Data ============ */
+/* >>> DÁN LẠI NGUYÊN DANH SÁCH SCRIPTS CŨ CỦA BẠN VÀO GIỮA DẤU [ ] NÀY (từ {id: 1, ...} đến {id: 158, ...}) <<< */
 const SCRIPTS = [
-  {id: 1, hub:"Nox Hub", game:"Vox Seas", c:"Tất Cả", link:"https://gtraffic.io/qMqQZk9", subLink:"https://link4m.org/2dD0D", img:"https://i.ibb.co/PnHyb1S/IMG-6392.jpg"},
-  {id: 2, hub:"Rift", game:"Climb For Animals Eggs", c:"Tất Cả", link:"https://gtraffic.io/DZa9qQo", subLink:"https://link4m.org/aM3vs5", img:"https://i.ibb.co/2Y8wSqpK/IMG-5037.jpg"},
-  {id: 3, hub:"N-Hook", game:"Solve The Cube", c:"Tất Cả", link:"https://gtraffic.io/9aqjR9Q", subLink:"https://link4m.org/fU173sY", img:"https://i.ibb.co/VpMX4kjS/IMG-5068.jpg"},
-  {id: 4, hub:"Fishy Hub", game:"Realistic Ragdoll MMA", c:"Tất Cả", link:"https://gtraffic.io/-98yqaQ", subLink:"https://link4m.net/MUC5Fbpv", img:"https://i.ibb.co/WvdY87Hm/IMG-6627.jpg"},
-  {id: 5, hub:"Sell Lemons", game:"", c:"Tất Cả", link:"https://gtraffic.io/qc74Qb9", subLink:"https://link4m.org/ig7XmH", img:"https://i.ibb.co/23gMZnfC/IMG-5049.jpg"},
-  {id: 6, hub:"Furmix Hub", game:"Bike For Egg", c:"Tất Cả", link:"https://gtraffic.io/qFbh9Q8", subLink:"https://link4m.org/5Ovxh", img:"https://i.ibb.co/wN6hS8hn/8-D6-ED3-EA-E99-B-405-F-BFC9-0-EC1-EF5-AA4-D2.jpg"},
-  {id: 7, hub:"Dynex Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://gtraffic.io/bfkqaQ9", subLink:"https://link4m.net/lNH2605", img:"https://i.ibb.co/0yJtJGs4/IMG-7514.jpg"},
-  {id: 8, hub:"MorthUp", game:"", c:"Tất Cả", link:"https://gtraffic.io/tqm9GQb", subLink:"https://link4m.net/NoY94", img:"https://i.ibb.co/BVyhFWQK/IMG-4735.jpg"},
-  {id: 9, hub:"Pn Hub", game:"My Dino Life", c:"Tất Cả", link:"https://gtraffic.io/b1Qunq9", subLink:"https://link4m.net/tarppnu", img:"https://i.ibb.co/tMYG0Xf7/IMG-5818.jpg"},
-  {id: 10, hub:"Jurassic Blocky", game:"", c:"Tất Cả", link:"https://fnote.net/notes/Nn2nNB", subLink:"https://fnote.net/notes/Nn2nNB", img:"https://i.ibb.co/tP8qzhg9/IMG-4737.jpg"},
-  {id: 11, hub:"KLZE Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/q9QDtFc", subLink:"https://link4m.org/AfnPM", img:"https://i.ibb.co/X1wbBFk/IMG-5718.jpg"},
-  {id: 12, hub:"Jurassic Pixel", game:"", c:"Tất Cả", link:"https://gtraffic.io/9QNq0cj", subLink:"https://link4m.org/GKszg1", img:"https://i.ibb.co/kgk80jgM/IMG-4738.jpg"},
-  {id: 13, hub:"TTJY Hub", game:"Creatures Of Sonaria", c:"Tất Cả", link:"https://gtraffic.io/QTc9qPw", subLink:"https://link4m.net/4uaDRqgK", img:"https://i.ibb.co/HTCwPk3L/IMG-4743.jpg"},
-  {id: 14, hub:"Mystrix Hub", game:"Snipe For Animals", c:"Tất Cả", link:"https://gtraffic.io/dF9qQcN", subLink:"https://link4m.net/AeDH5sX", img:"https://i.ibb.co/bjnr4nPX/IMG-7540.jpg"},
-  {id: 15, hub:"Strawbery Hub", game:"Primeval Earth", c:"Tất Cả", link:"https://gtraffic.io/qQd9dlc", subLink:"https://link4m.net/pxSLU", img:"https://i.ibb.co/XZQCLMgL/IMG-6503.jpg"},
-  {id: 16, hub:"Cybrion", game:"Deep Fishing", c:"Tất Cả", link:"https://gtraffic.io/fc9sQDq", subLink:"https://link4m.org/y2JwMd", img:"https://i.ibb.co/pc6kh9R/IMG-5080.jpg"},
-  {id: 17, hub:"Adonis Hub", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://gtraffic.io/0Edqc9Q", subLink:"https://link4m.net/eIAd4hQZ", img:"https://i.ibb.co/zWjyNnhp/IMG-5993.jpg"},
-  {id: 18, hub:"Dueling Grounds", game:"", c:"Tất Cả", link:"https://gtraffic.io/qud9Q70", subLink:"https://link4m.net/rkMS3FO", img:"https://i.ibb.co/mCPQTwFt/IMG-4759.jpg"},
-  {id: 19, hub:"Cinder Hub", game:"Shadow Legends", c:"Tất Cả", link:"https://gtraffic.io/OQdqRD9", subLink:"https://link4m.org/HDHKppm", img:"https://i.ibb.co/r2k3gbpK/IMG-7220.jpg"},
-  {id: 20, hub:"AirFlow Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/qLdDQ09", subLink:"https://link4m.org/zN918mz", img:"https://i.ibb.co/Ps0kCFGx/IMG-5804.jpg"},
-  {id: 21, hub:"Chnronix Hub", game:"lllegal Soccer", c:"Tất Cả", link:"https://gtraffic.io/B9sqQdT", subLink:"https://link4m.net/bawtv1", img:"https://i.ibb.co/QFcT41tD/IMG-4746.jpg"},
-  {id: 22, hub:"Generic Hub", game:"Pixel Blade", c:"Tất Cả", link:"https://gtraffic.io/O8qQ9dq", subLink:"https://link4m.org/44QEFRSS", img:"https://i.ibb.co/B5BfkzkR/IMG-4747.jpg"},
-  {id: 23, hub:"StarCrow Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://gtraffic.io/d9q84Qw", subLink:"https://link4m.net/T6Gcw", img:"https://i.ibb.co/Ps4J25BZ/IMG-4748.jpg"},
-  {id: 24, hub:"Mystrix Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://gtraffic.io/ae09rQq", subLink:"https://link4m.org/MKO1jqR3", img:"https://i.ibb.co/60wrxFrB/IMG-7533.jpg"},
-  {id: 25, hub:"Yuri", game:"Mechs vs Kaiju's Ragdoll", c:"Tất Cả", link:"https://gtraffic.io/Qw5qe89", subLink:"https://link4m.net/NscbA", img:"https://i.ibb.co/XwyZB9H/IMG-7596.jpg"},
-  {id: 26, hub:"Cybrion", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://gtraffic.io/9Q-eYFq", subLink:"https://link4m.org/Ok3iozab", img:"https://i.ibb.co/xtf1wrtc/IMG-4751.jpg"},
-  {id: 27, hub:"Barrage", game:"That Freekick Challenge", c:"Tất Cả", link:"https://gtraffic.io/e96MqQ3", subLink:"https://link4m.net/YqiqPK", img:"https://i.ibb.co/k2Yk7t0j/IMG-4752.jpg"},
-  {id: 28, hub:"Pivot", game:"Tribes 3v3", c:"Tất Cả", link:"https://gtraffic.io/qTeq9QT", subLink:"https://link4m.org/OzsCD", img:"https://i.ibb.co/S79tXySR/IMG-5130.jpg"},
-  {id: 29, hub:"AirFlow Hub", game:"Huss Valley", c:"Tất Cả", link:"https://gtraffic.io/1dq1Q9e", subLink:"https://link4m.org/9kuhvGL", img:"https://i.ibb.co/C3g61642/IMG-5125.jpg"},
-  {id: 30, hub:"Khfresh", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://gtraffic.io/qZekF9Q", subLink:"https://link4m.net/En5iuml1", img:"https://i.ibb.co/KcgvqpM3/IMG-4754.jpg"},
-  {id: 31, hub:"Niah Hub", game:"Kaiju Alpha", c:"Tất Cả", link:"https://gtraffic.io/Q9eq2qb", subLink:"https://link4m.net/dy2wY", img:"https://i.ibb.co/9HqVWfKX/IMG-4762.jpg"},
-  {id: 32, hub:"RBXZ", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/q0yeQP9", subLink:"https://link4m.org/dxUOW", img:"https://i.ibb.co/Y71yJ1FZ/IMG-5215.jpg"},
-  {id: 33, hub:"Kira Hub Free", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/Rf9pQ2q", subLink:"https://link4m.net/YiEwy", img:"https://i.ibb.co/cSX2gnBD/IMG-7424.jpg"},
-  {id: 34, hub:"Barrage", game:"Solve The Cube", c:"Tất Cả", link:"https://gtraffic.io/99rzQ5f", subLink:"https://link4m.net/IKlEd6hb", img:"https://i.ibb.co/DDPW6SBq/IMG-5069.jpg"},
-  {id: 35, hub:"Survival A Million Monkey", game:"", c:"Tất Cả", link:"https://gtraffic.io/Wd9ZQr5", subLink:"https://link4m.net/WkaqNI", img:"https://i.ibb.co/DP5Lj5s0/IMG-4767.jpg"},
-  {id: 36, hub:"Ouroboros", game:"Burn Every Pixel", c:"Tất Cả", link:"https://gtraffic.io/QVU59rX", subLink:"https://link4m.org/dAzfzREg", img:"https://i.ibb.co/XxW6gRGt/IMG-7538.jpg"},
-  {id: 37, hub:"Luks Hub", game:"Chop A Forest", c:"Tất Cả", link:"https://gtraffic.io/JS4rQ95", subLink:"https://link4m.org/kwb1lit", img:"https://i.ibb.co/XxN6PDG4/IMG-4769.jpg"},
-  {id: 38, hub:"My Anime Mine", game:"", c:"Tất Cả", link:"https://gtraffic.io/r9GbDQ5", subLink:"https://link4m.org/xSJm58", img:"https://i.ibb.co/5g4DGwp4/IMG-4770.jpg"},
-  {id: 39, hub:"AirFlow Hub", game:"Sell Fries", c:"Tất Cả", link:"https://gtraffic.io/mr9s8Q5", subLink:"https://link4m.org/5OBeQ5Nu", img:"https://i.ibb.co/d46dj81Q/IMG-4771.jpg"},
-  {id: 40, hub:"Valinc Syndicate", game:"Evade", c:"Tất Cả", link:"https://gtraffic.io/kQWnr94", subLink:"https://link4m.org/yPVOs", img:"https://i.ibb.co/HTVgwzzb/IMG-4772.jpg"},
-  {id: 41, hub:"Plak", game:"Road To Area 51", c:"Tất Cả", link:"https://gtraffic.io/9S9r4Qk", subLink:"https://link4m.net/dHd6nOGG", img:"https://i.ibb.co/hF9nNzZd/IMG-7303.jpg"},
-  {id: 42, hub:"Foxname", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://gtraffic.io/Q-9-14r", subLink:"https://link4m.org/VXmf8rGC", img:"https://i.ibb.co/svG0dQKy/IMG-5978.jpg"},
-  {id: 43, hub:"Stockfish", game:"Rochess", c:"Tất Cả", link:"https://gtraffic.io/83rzyQ9", subLink:"https://link4m.net/nFD46", img:"https://i.ibb.co/JWB55t04/IMG-5931.jpg"},
-  {id: 44, hub:"Tora Isme", game:"+1 Venom Evolution", c:"Tất Cả", link:"https://gtraffic.io/f3rQEs9", subLink:"https://link4m.net/xLwhJs8Z", img:"https://i.ibb.co/B2Q9BDhN/IMG-5549.jpg"},
-  {id: 45, hub:"Ringta", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://gtraffic.io/bQFr3o9", subLink:"https://link4m.org/ejfWy", img:"https://i.ibb.co/s9zvqsRQ/IMG-6317.jpg"},
-  {id: 46, hub:"RBXZ", game:"Deep Fishing", c:"Tất Cả", link:"https://gtraffic.io/3rHQ9jb", subLink:"https://link4m.org/K7oH4", img:"https://i.ibb.co/gMzgqB6P/IMG-5103.jpg"},
-  {id: 47, hub:"Archivist Hub", game:"Vox Seas", c:"Tất Cả", link:"https://gtraffic.io/QxR9d3r", subLink:"https://link4m.org/yqbhNIcE", img:"https://i.ibb.co/fYvmDP67/IMG-6393.jpg"},
-  {id: 48, hub:"Slopix Hub", game:"Ball Vs Ball", c:"Tất Cả", link:"https://gtraffic.io/r3n9QiY", subLink:"https://link4m.net/2SRqD", img:"https://i.ibb.co/KjpJBZdW/IMG-4780.jpg"},
-  {id: 49, hub:"Lumin Hub", game:"Hyper Realistic Ragdoll", c:"Tất Cả", link:"https://gtraffic.io/T3WQ9gr", subLink:"https://link4m.net/XSh2Jp", img:"https://i.ibb.co/4wKJFcYh/IMG-6718.jpg"},
-  {id: 50, hub:"Mystrix Hub", game:"Climb For Animals Eggs", c:"Tất Cả", link:"https://gtraffic.io/QoK9N3r", subLink:"https://link4m.net/tGX5xP", img:"https://i.ibb.co/G4Xwk4py/IMG-5038.jpg"},
-  {id: 51, hub:"RJR Hub Kaitun Nhiệm Vụ Secret", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/eEr3r9Q", subLink:"https://link4m.org/25gSj4Se", img:"https://i.ibb.co/wFWpg2y2/IMG-7435.jpg"},
-  {id: 52, hub:"Barrage", game:"8 Ball Duels", c:"Tất Cả", link:"https://gtraffic.io/Wu893Qr", subLink:"https://link4m.net/yoPhp", img:"https://i.ibb.co/RkdJRvNG/IMG-4815.jpg"},
-  {id: 53, hub:"Mirage Hub", game:"Untitled Boxing Game", c:"Tất Cả", link:"https://gtraffic.io/7r32d9Q", subLink:"https://link4m.org/oPSbcv", img:"https://i.ibb.co/nqYvvCkx/IMG-4836.jpg"},
-  {id: 54, hub:"Alexandria", game:"Be A Soccer Manager", c:"Tất Cả", link:"https://gtraffic.io/zpQRqc9", subLink:"https://link4m.org/5GEeac", img:"https://i.ibb.co/SDyLr4Sz/IMG-5657.jpg"},
-  {id: 55, hub:"StarCrow Hub", game:"Anime Ability Arena", c:"Tất Cả", link:"https://gtraffic.io/lrq9zQL", subLink:"https://link4m.org/izBGOAJ4", img:"https://i.ibb.co/gLBc2shY/IMG-4939.jpg"},
-  {id: 56, hub:"RJR Kaitun Godhuman", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/azq9DGQ", subLink:"https://link4m.org/DVlvBJm", img:"https://i.ibb.co/QFfmw718/IMG-7448.jpg"},
-  {id: 57, hub:"Ajjans", game:"Break And Steal An Egg", c:"Tất Cả", link:"https://gtraffic.io/Q3s9Aqz", subLink:"https://link4m.org/YEmFuJ0", img:"https://i.ibb.co/cS97rfPk/IMG-4967.jpg"},
-  {id: 58, hub:"Barrage", game:"Backseat Rally", c:"Tất Cả", link:"https://gtraffic.io/g9qQ5zT", subLink:"https://link4m.org/kmLahP", img:"https://i.ibb.co/XfxBLrv5/IMG-4943.jpg"},
-  {id: 59, hub:"MeritHub", game:"Skywars", c:"Tất Cả", link:"https://gtraffic.io/mQqK9z0", subLink:"https://link4m.net/ZncpE", img:"https://i.ibb.co/HDxJ3Jyv/IMG-5200.jpg"},
-  {id: 60, hub:"RBXZ", game:"Bike Universe", c:"Tất Cả", link:"https://gtraffic.io/QUQy9qy", subLink:"https://link4m.net/hGBeM4L", img:"https://i.ibb.co/XrcH2LmV/IMG-5405.jpg"},
-  {id: 61, hub:"Corvus", game:"Blue Lock Farm", c:"Tất Cả", link:"https://gtraffic.io/9tyjQZq", subLink:"https://link4m.org/sMuAg", img:"https://i.ibb.co/6J4q2vWg/IMG-5268.jpg"},
-  {id: 62, hub:"ddariuspr", game:"Dont Splash", c:"Tất Cả", link:"https://gtraffic.io/ynQqj9r", subLink:"https://link4m.net/2m9Z0", img:"https://i.ibb.co/FbRzJVyW/IMG-5306.jpg"},
-  {id: 63, hub:"Mystrix", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://gtraffic.io/Qy9giwq", subLink:"https://link4m.org/mryYilX", img:"https://i.ibb.co/KjwWTLKr/IMG-5347.jpg"},
-  {id: 64, hub:"Mystrix", game:"Bike For Egg", c:"Tất Cả", link:"https://gtraffic.io/Q99nqye", subLink:"https://link4m.net/iOS5Y3", img:"https://i.ibb.co/HT34cDfz/IMG-5355.jpg"},
-  {id: 65, hub:"Steal A Pet And Ride It", game:"", c:"Tất Cả", link:"https://gtraffic.io/QbyZ9jq", subLink:"https://link4m.org/JQ4WL", img:"https://i.ibb.co/v4jKHNmK/IMG-5369.jpg"},
-  {id: 66, hub:"UB Hub", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/yhQU9qf", subLink:"https://link4m.org/cZ7jLaD", img:"https://i.ibb.co/fd68gw4Z/IMG-5394.jpg"},
-  {id: 67, hub:"Mystrix", game:"Bike Universe", c:"Tất Cả", link:"https://gtraffic.io/qPy9QXM", subLink:"https://link4m.org/LFL0cpVc", img:"https://i.ibb.co/jZ8FtnZ4/IMG-5406.jpg"},
-  {id: 68, hub:"Sottoro", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/Q9sqLy0", subLink:"https://link4m.net/3o4G8uW3", img:"https://i.ibb.co/M5B82P4N/IMG-5433.jpg"},
-  {id: 69, hub:"Barrage", game:"Ride Storm", c:"Tất Cả", link:"https://gtraffic.io/yq9yGFQ", subLink:"https://link4m.org/vrO0Z70", img:"https://i.ibb.co/G4Hw0pWF/IMG-5444.jpg"},
-  {id: 70, hub:"RobScript", game:"Fake An Egg", c:"Tất Cả", link:"https://gtraffic.io/q3y9QeB", subLink:"https://link4m.net/DszvWI", img:"https://i.ibb.co/pjq2vhYd/IMG-5468.jpg"},
-  {id: 71, hub:"Smooth Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/Qy-9e6q", subLink:"https://link4m.net/pdoJkrcd", img:"https://i.ibb.co/s951gJPK/IMG-5484.jpg"},
-  {id: 72, hub:"Akkiwi", game:"Steal A Pet And Ride It", c:"Tất Cả", link:"https://gtraffic.io/1yQxX9q", subLink:"https://link4m.org/X6rNLNiG", img:"https://i.ibb.co/nNf7YQmW/IMG-5499.jpg"},
-  {id: 73, hub:"Zynex Hub", game:"Fish It", c:"Tất Cả", link:"https://gtraffic.io/Qx9GqyG", subLink:"https://link4m.net/sNFo5", img:"https://i.ibb.co/BVjbV2f0/IMG-5526.jpg"},
-  {id: 74, hub:"Helio Hub", game:"Storage Hunters Open World", c:"Tất Cả", link:"https://gtraffic.io/9q1xcQt", subLink:"https://link4m.org/boTdU", img:"https://i.ibb.co/HTDTKvpb/IMG-5596.jpg"},
-  {id: 75, hub:"Axon Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/qpxQ539", subLink:"https://link4m.net/VAMvd", img:"https://i.ibb.co/RTKZCvQ1/IMG-5622.jpg"},
-  {id: 76, hub:"MoonDiety", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/1qi9Q1f", subLink:"https://link4m.org/gTWEHdTw", img:"https://i.ibb.co/G4FxN5FR/IMG-7495.jpg"},
-  {id: 77, hub:"Solo Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/qi9HQax", subLink:"https://link4m.net/9aoUi", img:"https://i.ibb.co/vxnpD4vK/IMG-5645.jpg"},
-  {id: 78, hub:"Rs Hub", game:"RoWorld", c:"Tất Cả", link:"https://gtraffic.io/99xfcQq", subLink:"https://link4m.net/fKb5EU7", img:"https://i.ibb.co/nqHLhxXh/IMG-5683.jpg"},
-  {id: 79, hub:"Multi Hub", game:"Bug Evolution", c:"Tất Cả", link:"https://gtraffic.io/lxqWm9Q", subLink:"https://link4m.net/rRZee5t", img:"https://i.ibb.co/Swp8gkT4/IMG-6331.jpg"},
-  {id: 80, hub:"Axon Hub", game:"Run a Restaurant!", c:"Tất Cả", link:"https://gtraffic.io/9QiqxRf", subLink:"https://link4m.net/6ZvFl", img:"https://i.ibb.co/ksxD5nNd/IMG-6648.jpg"},
-  {id: 81, hub:"Nobulem.wtf", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/QqxbM99", subLink:"https://link4m.org/GaEVMfw0", img:"https://i.ibb.co/v4WVv9hT/IMG-6192.jpg"},
-  {id: 82, hub:"Akkiwi", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://gtraffic.io/GGQ9Hqx", subLink:"https://link4m.net/L4rUZws", img:"https://i.ibb.co/VnsdkB3/IMG-5740.jpg"},
-  {id: 83, hub:"Tora Isme", game:"Survive Your Ideas", c:"Tất Cả", link:"https://gtraffic.io/S9Qeuqw", subLink:"https://link4m.net/k2u0heop", img:"https://i.ibb.co/LzMphxvf/IMG-5777.jpg"},
-  {id: 84, hub:"Axon Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/SoQ9Nwq", subLink:"https://link4m.org/hFoaz", img:"https://i.ibb.co/pvjd6Qmf/IMG-6886.jpg"},
-  {id: 85, hub:"Zee Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/QTj9vwq", subLink:"https://link4m.org/7ikMHfi8", img:"https://i.ibb.co/prZcj2Hj/IMG-5884.jpg"},
-  {id: 86, hub:"Wukong Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/wgZQqz9", subLink:"https://link4m.org/aeZoVyK", img:"https://i.ibb.co/21JhG6x5/IMG-5944.jpg"},
-  {id: 87, hub:"Xeioa", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://gtraffic.io/9UqGQYw", subLink:"https://link4m.net/yUArx", img:"https://i.ibb.co/r2ysfvMC/IMG-5954.jpg"},
-  {id: 88, hub:"Yuri", game:"Throw A Seed", c:"Tất Cả", link:"https://gtraffic.io/qAw94Q6", subLink:"https://link4m.net/BDOo3R", img:"https://i.ibb.co/m59CCSYX/IMG-6016.jpg"},
-  {id: 89, hub:"LNR Hub", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/Qpq09wn", subLink:"https://link4m.org/GTqn2z", img:"https://i.ibb.co/mVdsb7Y0/IMG-6024.jpg"},
-  {id: 90, hub:"Adonis Hub", game:"Throw A Seed", c:"Tất Cả", link:"https://gtraffic.io/v9QZGqq", subLink:"https://link4m.org/WFpBgDt", img:"https://i.ibb.co/1tZd1Bwf/IMG-6045.jpg"},
-  {id: 91, hub:"RBXZ", game:"Driving Empire", c:"Tất Cả", link:"https://gtraffic.io/9vQ3qok", subLink:"https://link4m.net/tpsHCK", img:"https://i.ibb.co/xKcFFMMr/IMG-6314.jpg"},
-  {id: 92, hub:"Spectrum", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/Rd9qQvr", subLink:"https://link4m.net/IKHCwc", img:"https://i.ibb.co/fYwhGFht/IMG-6114.jpg"},
-  {id: 93, hub:"Dynex Hub Kaitun Godhuman", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/qFQjYv9", subLink:"https://link4m.net/CPb7nUt", img:"https://i.ibb.co/9kLvYk3L/IMG-7544.jpg"},
-  {id: 94, hub:"Core. Xyz", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://gtraffic.io/qncQvT9", subLink:"https://link4m.net/PVk25UF0", img:"https://i.ibb.co/Z60HNPFT/IMG-6150.jpg"},
-  {id: 95, hub:"MoonDiety", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://gtraffic.io/Qv8Nq9A", subLink:"https://link4m.net/J4Rgik7", img:"https://i.ibb.co/Gf6j1y4p/IMG-6156.jpg"},
-  {id: 96, hub:"Lumin Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/ZQqvH9O", subLink:"https://link4m.net/WIkmNiz", img:"https://i.ibb.co/HfkP3R9W/IMG-6169.jpg"},
-  {id: 97, hub:"Cryonix Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/qr91NQp", subLink:"https://link4m.org/cgsBMcWm", img:"https://i.ibb.co/tppFzr69/IMG-6227.jpg"},
-  {id: 98, hub:"Mythios", game:"Ant Evolution", c:"Tất Cả", link:"https://gtraffic.io/Hq9mQqy", subLink:"https://link4m.org/unZhXL", img:"https://i.ibb.co/1G96fvNd/IMG-6329.jpg"},
-  {id: 99, hub:"RBXZ", game:"FERAL Animal Survival", c:"Tất Cả", link:"https://gtraffic.io/GqI9Qqt", subLink:"https://link4m.org/MZHrok0m", img:"https://i.ibb.co/3ytYLGxQ/IMG-6732.jpg"},
-  {id: 100, hub:"Void Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/HnQqq9q", subLink:"https://link4m.org/9Y6l1Msj", img:"https://i.ibb.co/mC1Lxr2G/IMG-6742.jpg"},
-  {id: 101, hub:"Kuzan Hub", game:"Paper To Plane", c:"Tất Cả", link:"https://gtraffic.io/q5i9qMQ", subLink:"https://link4m.org/Ldvw4O", img:"https://i.ibb.co/0R7FHMmT/IMG-6292.jpg"},
-  {id: 102, hub:"Mystrix", game:"Driving Empire", c:"Tất Cả", link:"https://gtraffic.io/Qdq95oq", subLink:"https://link4m.org/63vtiX2p", img:"https://i.ibb.co/qLnqnD5n/IMG-6315.jpg"},
-  {id: 103, hub:"Multi Hub", game:"Ant Evolution", c:"Tất Cả", link:"https://gtraffic.io/q9vGXqQ", subLink:"https://link4m.net/itrCk", img:"https://i.ibb.co/DPgbgh55/IMG-6330.jpg"},
-  {id: 104, hub:"One Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/qqT9UQ9", subLink:"https://link4m.net/sI4qpjp", img:"https://i.ibb.co/PGmgQD84/IMG-6352.jpg"},
-  {id: 105, hub:"Mystrix", game:"Ragdoll Soccer", c:"Tất Cả", link:"https://gtraffic.io/q9QqTNU", subLink:"https://link4m.net/whiTi70Q", img:"https://i.ibb.co/wZc8RgF3/IMG-6382.jpg"},
-  {id: 106, hub:"Kryzen Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/9qirIQq", subLink:"https://link4m.net/5TSDM1", img:"https://i.ibb.co/HL9mbFXR/IMG-6361.jpg"},
-  {id: 107, hub:"Cryonix Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://gtraffic.io/Q9q9q5C", subLink:"https://link4m.net/oWjnqFO9", img:"https://i.ibb.co/TqnCj1c7/IMG-5899.jpg"},
-  {id: 108, hub:"Axon Hub", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/QYq4f9p", subLink:"https://link4m.org/FocWbr", img:"https://i.ibb.co/VWJCyQMc/IMG-6422.jpg"},
-  {id: 109, hub:"Atafami", game:"Kit Pvp Ffa", c:"Tất Cả", link:"https://gtraffic.io/5q7aQp9", subLink:"https://link4m.net/ksMvxmI", img:"https://i.ibb.co/hJssw5Gq/IMG-6444.jpg"},
-  {id: 110, hub:"FLS Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/Dep9QVq", subLink:"https://link4m.org/JWakf", img:"https://i.ibb.co/GQ77b0kr/IMG-6455.jpg"},
-  {id: 111, hub:"Mos Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://gtraffic.io/QQfZ9pq", subLink:"https://link4m.org/q9EHYf7", img:"https://i.ibb.co/0jgSmcY1/IMG-6472.jpg"},
-  {id: 112, hub:"Florix Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/Kq_9CQp", subLink:"https://link4m.net/5JpRLa", img:"https://i.ibb.co/t6k3gSF/IMG-6532.jpg"},
-  {id: 113, hub:"Adonis Hub", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://gtraffic.io/9qQ53Gp", subLink:"https://link4m.net/F0Mhmt9", img:"https://i.ibb.co/rKKzbZfz/IMG-6545.jpg"},
-  {id: 114, hub:"Dracula Hub", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/wQ7J9pq", subLink:"https://link4m.org/fsmuVVc", img:"https://i.ibb.co/GfwZrvWS/IMG-6569.jpg"},
-  {id: 115, hub:"Kero", game:"Cameraman Tower Defense", c:"Tất Cả", link:"https://gtraffic.io/UYz9qQo", subLink:"https://link4m.net/3pdudL1h", img:"https://i.ibb.co/S7xPnmjR/IMG-6595.jpg"},
-  {id: 116, hub:"Fake An Egg", game:"", c:"Tất Cả", link:"https://gtraffic.io/9Qaoqpu", subLink:"https://link4m.net/WzubxhjM", img:"https://i.ibb.co/4wjf4P9j/IMG-4811.jpg"},
-  {id: 117, hub:"Kam Script", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/Qqolp93", subLink:"https://link4m.net/PO1RpV", img:"https://i.ibb.co/NGYMMR6/IMG-6610.jpg"},
-  {id: 118, hub:"CRAZY 8 Ball", game:"", c:"Tất Cả", link:"https://gtraffic.io/qo19QlO", subLink:"https://link4m.org/kaKyX", img:"https://i.ibb.co/cSJkYw60/IMG-6691.jpg"},
-  {id: 119, hub:"Cryonix Hub", game:"FERAL Animal Survival", c:"Tất Cả", link:"https://gtraffic.io/Q9Clqeo", subLink:"https://link4m.net/1mgyL", img:"https://i.ibb.co/NdQ8TkqQ/IMG-6731.jpg"},
-  {id: 120, hub:"Zenitsu Hub", game:"Half Punch", c:"Tất Cả", link:"https://gtraffic.io/Xqo9fQK", subLink:"https://link4m.net/HK3EsXCk", img:"https://i.ibb.co/DDWhVZvw/IMG-6757.jpg"},
-  {id: 121, hub:"Nousigi Hub", game:"Toilet Tower Defense", c:"Tất Cả", link:"https://gtraffic.io/Vo0Q9Qq", subLink:"https://link4m.org/wtlJAzM", img:"https://i.ibb.co/8Dr9k7V6/IMG-6798.jpg"},
-  {id: 122, hub:"Index", game:"Driving Empire", c:"Tất Cả", link:"https://gtraffic.io/g9qQo3n", subLink:"https://link4m.net/jpAbIP", img:"https://i.ibb.co/N26BN5Qg/IMG-6825.jpg"},
-  {id: 123, hub:"Rift", game:"Barber Empire", c:"Tất Cả", link:"https://gtraffic.io/Q9_nqYf", subLink:"https://link4m.org/Qq4jCQ", img:"https://i.ibb.co/LDMHkcP3/IMG-6833.jpg"},
-  {id: 124, hub:"Reefhub", game:"Fish for Secret Animals!", c:"Tất Cả", link:"https://gtraffic.io/9MxqnaQ", subLink:"https://link4m.org/AMPb1qD", img:"https://i.ibb.co/QF48nQ2W/IMG-6844.jpg"},
-  {id: 125, hub:"Avantrix", game:"Shoot Arrows For Animals!", c:"Tất Cả", link:"https://gtraffic.io/nAw09qQ", subLink:"https://link4m.org/2WJhXwwr", img:"https://i.ibb.co/VWH5gXPq/IMG-6866.jpg"},
-  {id: 126, hub:"Lumin Hub", game:"Volley Bomb", c:"Tất Cả", link:"https://gtraffic.io/6qn798Q", subLink:"https://link4m.net/hX3YG4", img:"https://i.ibb.co/Nd1VNq2d/IMG-6888.jpg"},
-  {id: 127, hub:"Skidhub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/eQ9Nsqm", subLink:"https://link4m.net/jdjH5clM", img:"https://i.ibb.co/GvYWzprz/IMG-6910.jpg"},
-  {id: 128, hub:"Adonis Hub", game:"Snipe For Animals", c:"Tất Cả", link:"https://gtraffic.io/Q9EnmqT", subLink:"https://link4m.org/tOCmfo", img:"https://i.ibb.co/LhB3jtBC/IMG-7541.jpg"},
-  {id: 129, hub:"Iridium", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/hmQghq9", subLink:"https://link4m.net/SAHA3LU", img:"https://i.ibb.co/PsMF1MWw/IMG-6943.jpg"},
-  {id: 130, hub:"Teddy Hub", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/9mQcqPJ", subLink:"https://link4m.org/IGgWbJ", img:"https://i.ibb.co/pjNpB4DS/IMG-6981.jpg"},
-  {id: 131, hub:"RJR Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/5SQ9Uqm", subLink:"https://link4m.net/2XpE21", img:"https://i.ibb.co/99vsRJTZ/IMG-7010.jpg"},
-  {id: 132, hub:"Iridium", game:"King Legacy", c:"King Legacy", link:"https://gtraffic.io/cqQlzt9", subLink:"https://link4m.net/XJTGfC2", img:"https://i.ibb.co/fGMXj2vF/IMG-7015.jpg"},
-  {id: 133, hub:"Cinder Hub", game:"One Block Horrors But Gun", c:"Tất Cả", link:"https://gtraffic.io/lQq9Btu", subLink:"https://link4m.net/WPSlbK", img:"https://i.ibb.co/d1VkfsD/IMG-7037.jpg"},
-  {id: 134, hub:"KLZE Hub", game:"Drill to Earth's Core", c:"Tất Cả", link:"https://gtraffic.io/hQlP9qb", subLink:"https://link4m.net/1TyF5W", img:"https://raw.githubusercontent.com/PainPH10/1/refs/heads/main/IMG_7076.jpeg"},
-  {id: 135, hub:"Axonic", game:"Fisch", c:"Fisch", link:"https://gtraffic.io/Qe9bqly", subLink:"https://link4m.org/69YIE2j", img:"https://raw.githubusercontent.com/PainPH10/1/refs/heads/main/IMG_7098.jpeg"},
-  {id: 136, hub:"Ks Hub", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://gtraffic.io/qUQl9W7", subLink:"https://link4m.net/Oa2zc", img:"https://i.ibb.co/mVNC6qN3/IMG-7105.jpg"},
-  {id: 137, hub:"Reefhub", game:"Throw An Egg Into Space", c:"Tất Cả", link:"https://gtraffic.io/3elQ9qQ", subLink:"https://link4m.org/YsqiPecU", img:"https://i.ibb.co/xKJVbJ6s/IMG-7119.jpg"},
-  {id: 138, hub:"Mystrix", game:"Grow Wings", c:"Tất Cả", link:"https://gtraffic.io/Lqlc9xQ", subLink:"https://link4m.net/NdCQ75XT", img:"https://i.ibb.co/SwCV0tbq/IMG-7174.jpg"},
-  {id: 139, hub:"NSG", game:"PRIMAL Evolved", c:"Tất Cả", link:"https://gtraffic.io/l9dQqGy", subLink:"https://link4m.net/mN7E4", img:"https://i.ibb.co/ywCvRjh/IMG-7192.jpg"},
-  {id: 140, hub:"Realkid Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/9QmlBqA", subLink:"https://link4m.net/D2OhvbD", img:"https://i.ibb.co/Rpd51Gjc/IMG-7202.jpg"},
-  {id: 141, hub:"Serennity Hub", game:"Fishing Master", c:"Tất Cả", link:"https://gtraffic.io/6ql99WQ", subLink:"https://link4m.org/llKRK4", img:"https://i.ibb.co/0ygFspWT/IMG-7239.jpg"},
-  {id: 142, hub:"Apel Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://gtraffic.io/ql90IbQ", subLink:"https://link4m.org/B7MblSs", img:"https://i.ibb.co/V18bFJw/IMG-7351.jpg"},
-  {id: 143, hub:"RBXZ", game:"Operation Z-Day", c:"Tất Cả", link:"https://gtraffic.io/axQqk99", subLink:"https://link4m.net/jvYPRM0v", img:"https://i.ibb.co/cKfpB0cG/IMG-7271.jpg"},
-  {id: 144, hub:"RJR Hub Nhặt Trái", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/rkQ9qqR", subLink:"https://link4m.net/2wFAHt", img:"https://i.ibb.co/JFdphmMm/IMG-7322.jpg"},
-  {id: 145, hub:"Solix Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://gtraffic.io/qkQl9oZ", subLink:"https://link4m.org/K4yPZ3b", img:"https://i.ibb.co/yB6n0vQN/IMG-7350.jpg"},
-  {id: 146, hub:"Project Nyx", game:"Block Pvp", c:"Tất Cả", link:"https://gtraffic.io/fQ94kqh", subLink:"https://link4m.net/dZj4mjE", img:"https://i.ibb.co/XrhTdZVz/IMG-7365.jpg"},
-  {id: 147, hub:"RJR Full Menu Farm", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/Qk9LDqZ", subLink:"https://link4m.org/Er0WQ", img:"https://i.ibb.co/gLhnB5TH/IMG-7397.jpg"},
-  {id: 148, hub:"RJR Hop Boss", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/lq9qQkQ", subLink:"https://link4m.net/GA02aYh", img:"https://i.ibb.co/NgQFHp5v/IMG-7472.jpg"},
-  {id: 149, hub:"Nights Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/yqrkL9Q", subLink:"https://link4m.org/MsxXgqW", img:"https://i.ibb.co/mF1PVBJW/IMG-7473.jpg"},
-  {id: 150, hub:"Teddy Hub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/q9G9QkH", subLink:"https://link4m.net/o7Wt4y", img:"https://i.ibb.co/KcDwZBdB/IMG-7494.jpg"},
-  {id: 151, hub:"MoonDiety", game:"Road To Area 51", c:"Tất Cả", link:"https://gtraffic.io/qX7fA9Q", subLink:"https://link4m.net/QYRO3ZAV", img:"https://i.ibb.co/TB9PXMrW/IMG-7561.jpg"},
-  {id: 152, hub:"Ks Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/9QqPlfP", subLink:"https://link4m.net/LrTwTJrt", img:"https://i.ibb.co/50QtF9F/IMG-7587.jpg"},
-  {id: 153, hub:"Sable Hub", game:"Mechs vs Kaiju's Ragdoll", c:"Tất Cả", link:"https://gtraffic.io/Q9fqI6s", subLink:"https://link4m.org/6ZEe5f6l", img:"https://i.ibb.co/8nKBcpVg/IMG-7591.jpg"},
-  {id: 154, hub:"Skypiea V1 Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://gtraffic.io/89fQD3q", subLink:"https://link4m.org/MdGq5i", img:"https://i.ibb.co/FLMh1Lmw/IMG-7608.jpg"},
 ];
 
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
@@ -447,6 +311,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cat = 'Tất Cả';
 let currentPage = 1;
+let sub = '';            // '' | 'Kaitun' | 'Farm Bounty'
+let menuOpen = false;
+const BF_SUBS = ['Kaitun', 'Farm Bounty'];
 const ITEMS_PER_PAGE = 20;
 const cats = ['Tất Cả', 'Blox Fruits', 'Attack On Titan Revolution', 'King Legacy', 'Fisch', 'Heavyweight Fishing', '99 Nights In The Forest', 'Throw Food For Animals'];
 
@@ -477,11 +344,54 @@ function primeFirstImages(count = 4){
   });
 }
 
+/* ============ Tags (có tab con của Blox Fruits) ============ */
+function renderTags(){
+  $('tags').innerHTML = cats.map((c, i) => {
+    const dot = `<span class="dot" style="background:${dotColors[i % dotColors.length]}"></span>`;
+    if (c === 'Blox Fruits') {
+      const isCat = cat === c;
+      const label = isCat && sub ? `${c} · ${sub}` : c;
+      return `
+      <div class="tag-group ${isCat ? 'on' : ''}">
+        <button class="tag-main" type="button" onclick="changeCat('${c}')">${dot}${esc(label)}</button>
+        <button class="tag-caret ${menuOpen ? 'open' : ''}" type="button" onclick="toggleMenu()"
+                aria-label="Chọn loại script Blox Fruits" aria-haspopup="true" aria-expanded="${menuOpen}">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="submenu ${menuOpen ? 'show' : ''}">
+          ${BF_SUBS.map(s => `<button type="button" class="${isCat && sub === s ? 'sel' : ''}" onclick="pickSub('${s}')">${s}</button>`).join('')}
+        </div>
+      </div>`;
+    }
+    return `<button class="${c === cat ? 'on' : ''}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>`;
+  }).join('');
+}
+
+function toggleMenu(){
+  menuOpen = !menuOpen;
+  renderTags();
+  if (menuOpen) { // tránh menu bị tràn ra ngoài màn hình điện thoại
+    const m = document.querySelector('.submenu');
+    if (m && m.getBoundingClientRect().right > window.innerWidth - 8) m.classList.add('right');
+  }
+}
+
+function pickSub(s){
+  const same = cat === 'Blox Fruits' && sub === s;
+  cat = 'Blox Fruits';
+  sub = same ? '' : s;
+  menuOpen = false;
+  currentPage = 1;
+  render();
+}
+
 /* ============ Render ============ */
 function render(){
   const q = $('q').value.trim().toLowerCase();
+  const activeSub = cat === 'Blox Fruits' ? sub.toLowerCase() : '';
   const filtered = SCRIPTS.filter(s =>
     (cat === 'Tất Cả' || s.c === cat) &&
+    (!activeSub || s.hub.toLowerCase().includes(activeSub)) &&
     (!q || s.hub.toLowerCase().includes(q) || s.game.toLowerCase().includes(q))
   );
 
@@ -490,10 +400,7 @@ function render(){
   const start = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginated = filtered.slice(start, start + ITEMS_PER_PAGE);
 
-  $('tags').innerHTML = cats.map((c, i) => `
-    <button class="${c === cat ? 'on' : ''}" onclick="changeCat('${c}')">
-      <span class="dot" style="background:${dotColors[i % dotColors.length]}"></span>${esc(c)}
-    </button>`).join('');
+  renderTags();
 
   $('resultInfo').textContent = filtered.length ? `${filtered.length} script` : '';
 
@@ -509,7 +416,6 @@ function render(){
         ${s.game ? `<span class="game">${esc(s.game)}</span>` : ''}
         <div class="actions">
           <a class="btn btn-main" href="${s.link}" target="_blank" rel="noopener">Link chính</a>
-          <a class="btn btn-sub" href="${s.subLink}" target="_blank" rel="noopener">Link phụ</a>
         </div>
       </div>
     </article>`).join('')
@@ -536,8 +442,13 @@ function render(){
   $('pagination').innerHTML = pb;
 }
 
-function changeCat(c){ cat = c; currentPage = 1; render(); hideSuggestions(); }
+function changeCat(c){ cat = c; sub = ''; menuOpen = false; currentPage = 1; render(); hideSuggestions(); }
 function changePage(p){ currentPage = p; render(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
+
+/* Đóng menu con khi bấm ra ngoài */
+document.addEventListener('click', e => {
+  if (menuOpen && !e.target.closest('.tag-group')) { menuOpen = false; renderTags(); }
+});
 
 /* ============ Suggestions ============ */
 const inputEl = $('q');
@@ -570,7 +481,7 @@ function pickSuggestion(idx){
   const it = sugItems[idx];
   if (!it) return;
   inputEl.value = it.label;
-  cat = 'Tất Cả'; currentPage = 1;
+  cat = 'Tất Cả'; sub = ''; currentPage = 1;
   render(); hideSuggestions(); inputEl.blur();
 }
 
@@ -584,7 +495,7 @@ function highlightSuggestion(i){
 
 let renderTimeout;
 inputEl.addEventListener('input', () => {
-  if (inputEl.value.trim() !== '') cat = 'Tất Cả';
+  if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; }
   currentPage = 1;
   clearTimeout(renderTimeout);
   renderTimeout = setTimeout(render, 150);
@@ -593,7 +504,7 @@ inputEl.addEventListener('input', () => {
 
 inputEl.addEventListener('keydown', e => {
   if (!sugBox.classList.contains('show')) {
-    if (e.key === 'Enter' && inputEl.value.trim() !== '') { cat = 'Tất Cả'; currentPage = 1; render(); }
+    if (e.key === 'Enter' && inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; currentPage = 1; render(); }
     return;
   }
   if (e.key === 'ArrowDown') { e.preventDefault(); highlightSuggestion(sugActiveIdx + 1); }
@@ -601,12 +512,12 @@ inputEl.addEventListener('keydown', e => {
   else if (e.key === 'Enter') {
     e.preventDefault();
     if (sugActiveIdx >= 0) pickSuggestion(sugActiveIdx);
-    else { if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; currentPage = 1; render(); } hideSuggestions(); }
+    else { if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; currentPage = 1; render(); } hideSuggestions(); }
   } else if (e.key === 'Escape') hideSuggestions();
 });
 
 $('go').addEventListener('click', () => {
-  if (inputEl.value.trim() !== '') cat = 'Tất Cả';
+  if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; }
   currentPage = 1; render(); hideSuggestions();
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
