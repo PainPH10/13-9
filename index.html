@@ -3,175 +3,825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1226">
+<meta name="theme-color" content="#0d0d0d">
 <title>Pain Script</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://i.ibb.co" crossorigin>
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1226;--bg-2:#151a35;
-  --glass:rgba(255,255,255,.055);--glass-2:rgba(255,255,255,.09);
-  --line:rgba(255,255,255,.12);
-  --text:#f2f4ff;--text-2:#aab0d0;--text-3:#737aa0;
-  --amber:#ffc533;--amber-ink:#2a1c00;
-  --violet:#7c6cff;--pink:#ff5fa2;--green:#3ddc97;
-  --r-lg:22px;--r-md:14px;--r-pill:999px;
-  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bg:#0d0d0d;
+  --surface:#1a1a1a;
+  --surface-2:#232323;
+  --surface-3:#2d2d2d;
+  --border:#000;
+  --border-soft:#3a3a3a;
+  --lime:#d4ff00;
+  --lime-dark:#a8cc00;
+  --coral:#ff5a36;
+  --text:#f2f2f2;
+  --text-2:#a0a0a0;
+  --text-3:#666;
+  --shadow:4px 4px 0 #000;
+  --shadow-sm:2px 2px 0 #000;
+  --shadow-lg:6px 6px 0 #000;
+  --font:'Be Vietnam Pro',system-ui,sans-serif;
+  --display:'Space Grotesk','Be Vietnam Pro',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark;scroll-behavior:smooth}
+html{color-scheme:dark;scroll-behavior:smooth;overflow-x:hidden}
 body{
-  margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);
+  margin:0;min-height:100vh;
+  background:var(--bg);color:var(--text);
+  font-family:var(--font);
   -webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top,0px) 0 calc(48px + env(safe-area-inset-bottom,0px));
-  position:relative;overflow-x:hidden;
+  overflow-x:hidden;
 }
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
-body::before{width:520px;height:520px;left:-160px;top:-140px;background:radial-gradient(circle,#5b4bff,transparent 70%)}
-body::after{width:480px;height:480px;right:-140px;top:260px;background:radial-gradient(circle,#ff5fa2 0%,transparent 70%);opacity:.32}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit;padding:0}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+::selection{background:var(--lime);color:#000}
 
-/* Header */
-.top{max-width:1100px;margin:0 auto;padding:44px 20px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
-.support{position:absolute;top:14px;right:16px;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px}
-.support img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);background:#fff}
-.support span{font-size:11px;font-weight:700;line-height:1.2;color:#fff;background:linear-gradient(135deg,var(--pink),#ff7a59);padding:4px 9px;border-radius:var(--r-pill);white-space:nowrap;box-shadow:0 6px 16px rgba(255,95,162,.35)}
-.avatar{width:104px;height:104px;border-radius:50%;padding:3px;margin-bottom:14px;background:conic-gradient(from 180deg,var(--amber),var(--pink),var(--violet),var(--amber));transition:transform .3s}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);display:block}
-.avatar.playing{animation:spin-glow 6s linear infinite}
-@keyframes spin-glow{to{filter:hue-rotate(360deg)}}
-.name{margin:0 0 18px;font-size:30px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#fff,#ffe29a);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ============ LAYOUT ============ */
+.layout{
+  max-width:1400px;margin:0 auto;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+}
 
-.player{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;background:var(--glass);border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 18px 8px 8px;color:var(--text);cursor:pointer;text-align:left;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s,transform .15s}
-.player:hover{background:var(--glass-2)}
-.player:active{transform:scale(.98)}
-.play-btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--amber);color:var(--amber-ink);box-shadow:0 6px 16px rgba(255,197,51,.35)}
+/* ============ SIDEBAR ============ */
+.sidebar{
+  background:var(--surface);
+  border-right:2px solid var(--border);
+  position:sticky;top:0;
+  height:100vh;height:100dvh;
+  overflow-y:auto;
+  padding:20px 16px 24px;
+  display:flex;flex-direction:column;gap:16px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border-soft) transparent;
+}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border-soft);border-radius:3px}
+
+@media (max-width:900px){
+  .sidebar{
+    position:static;height:auto;
+    border-right:0;
+    border-bottom:2px solid var(--border);
+    padding:16px;
+    gap:12px;
+  }
+}
+
+/* Brand */
+.brand{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  text-align:center;
+  padding-bottom:4px;
+}
+.avatar{
+  width:72px;height:72px;
+  border-radius:14px;
+  border:2px solid var(--border);
+  box-shadow:3px 3px 0 var(--lime);
+  overflow:hidden;
+  background:var(--surface-2);
+  flex-shrink:0;
+  transition:transform .2s;
+}
+.avatar.playing{animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{
+  from{box-shadow:3px 3px 0 var(--lime)}
+  to{box-shadow:3px 3px 0 var(--coral),0 0 20px rgba(255,90,54,.4)}
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-text{min-width:0}
+.name{
+  margin:0;font-family:var(--display);
+  font-size:22px;font-weight:800;letter-spacing:-.02em;
+  line-height:1;
+}
+.tagline{
+  margin:4px 0 0;
+  font-family:var(--mono);
+  font-size:10px;font-weight:500;
+  color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;
+}
+.tagline b{color:var(--lime);font-weight:700}
+
+@media (max-width:900px){
+  .brand{
+    flex-direction:row;text-align:left;gap:12px;
+    align-items:center;
+  }
+  .avatar{width:52px;height:52px;border-radius:10px;box-shadow:2px 2px 0 var(--lime)}
+  .name{font-size:18px}
+  .tagline{font-size:9px;margin-top:2px}
+}
+
+/* Player */
+.player{
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  padding:8px;
+  border-radius:8px;
+  text-align:left;width:100%;
+  transition:transform .12s,box-shadow .12s;
+}
+.player:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.player:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.play-btn{
+  flex:0 0 auto;width:36px;height:36px;
+  border-radius:6px;
+  display:grid;place-items:center;
+  background:var(--lime);color:var(--border);
+  font-weight:800;font-size:14px;
+  border:2px solid var(--border);
+}
+.player.playing .play-btn{background:var(--coral);color:#fff}
 .player-info{flex:1;min-width:0;display:flex;flex-direction:column}
-.player-title{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-sub{font-size:11.5px;color:var(--text-2)}
-.eq{display:flex;align-items:flex-end;gap:3px;height:18px}
-.eq i{width:3px;height:4px;border-radius:2px;background:var(--green)}
-.player.playing .eq i{animation:wave .8s ease-in-out infinite alternate}
-.player.playing .eq i:nth-child(2){animation-delay:.25s}
-.player.playing .eq i:nth-child(3){animation-delay:.1s}
-.player.playing .eq i:nth-child(4){animation-delay:.4s}
-@keyframes wave{to{height:18px}}
+.player-title{
+  font-size:12.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.player-sub{
+  font-family:var(--mono);
+  font-size:9.5px;color:var(--text-3);
+  margin-top:2px;letter-spacing:.03em;text-transform:uppercase;
+}
+.eq{display:flex;align-items:flex-end;gap:2px;height:14px}
+.eq i{width:2.5px;height:3px;background:var(--lime);border-radius:1px}
+.player.playing .eq i{background:var(--coral);animation:wave .7s ease-in-out infinite alternate}
+.player.playing .eq i:nth-child(2){animation-delay:.2s}
+.player.playing .eq i:nth-child(3){animation-delay:.4s}
+.player.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes wave{to{height:14px}}
 
-.social{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;margin:14px 0 6px}
-.social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 12px;border-radius:var(--r-pill);font-weight:600;font-size:13.5px;color:#fff;border:1px solid var(--line);transition:transform .15s,filter .2s}
-.social a:hover{filter:brightness(1.12)}
-.social a:active{transform:scale(.97)}
-.yt{background:linear-gradient(135deg,#ff2d3d,#c4101f)}
-.tt{background:linear-gradient(135deg,#1c1f3a,#0a0c1c)}
+/* Social */
+.social{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.social a{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  padding:9px 6px;
+  border-radius:6px;
+  font-family:var(--display);
+  font-weight:700;font-size:11.5px;
+  transition:transform .12s,box-shadow .12s;
+}
+.social a:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.social a:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.social a.yt svg{color:#ff2d3d}
+.social a.tt svg{color:var(--lime)}
 
-/* Main */
-main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
-.notice{max-width:720px;margin:0 auto 22px;padding:16px 18px;text-align:center;background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.notice h1{margin:0 0 6px;font-size:clamp(16px,3.6vw,21px);line-height:1.4;font-weight:700;letter-spacing:-.01em}
-.notice p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.6}
+/* ============ CATEGORIES (ĐÃ SỬA RÕ RÀNG) ============ */
+.cats{
+  display:flex;flex-direction:column;gap:6px;
+  padding:0;
+}
+.cats > button{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 12px;
+  border-radius:6px;
+  font-family:var(--display);
+  font-size:12.5px;font-weight:600;
+  color:var(--text);
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:all .12s;
+  text-align:left;
+  white-space:nowrap;
+}
+.cats > button:hover{
+  transform:translate(-1px,-1px);
+  box-shadow:3px 3px 0 var(--border);
+  background:var(--surface-3);
+}
+.cats > button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.cats > button.on{
+  background:var(--lime);
+  color:var(--border);
+  font-weight:800;
+}
+.cats .dot{
+  width:7px;height:7px;border-radius:50%;
+  flex:0 0 auto;
+  border:1px solid var(--border);
+}
+.cats button.on .dot{background:var(--border) !important}
 
-.search-wrap{position:relative;max-width:720px;margin:0 auto 18px;z-index:30}
-.search{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 18px;background:rgba(20,25,52,.85);border:1px solid var(--line);border-radius:var(--r-pill);box-shadow:0 14px 40px rgba(0,0,0,.35);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .2s,box-shadow .2s}
-.search:focus-within{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,197,51,.15),0 14px 40px rgba(0,0,0,.35)}
+/* Tab Blox Fruits gộp chung 1 khung */
+.cats .tab-group{
+  display:flex;
+  align-items:stretch;
+  width:100%;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all .12s;
+}
+.cats .tab-group:hover{
+  transform:translate(-1px,-1px);
+  box-shadow:3px 3px 0 var(--border);
+}
+.cats .tab-group:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.cats .tab-group.on{
+  background:var(--lime);
+  color:var(--border);
+  font-weight:800;
+}
+.cats .tab-group .tab-main{
+  flex:1;min-width:0;
+  display:flex;align-items:center;gap:8px;
+  border:0;box-shadow:none;background:transparent;
+  border-radius:0;
+  padding:9px 6px 9px 12px;
+  font-family:var(--display);
+  font-size:12.5px;font-weight:600;
+  color:inherit;
+  text-align:left;
+}
+.cats .tab-group.on .tab-main{font-weight:800}
+.cats .tab-group .tab-main:hover{
+  transform:none;box-shadow:none;background:rgba(255,255,255,.06);
+}
+.cats .tab-group.on .tab-main:hover{background:rgba(0,0,0,.06)}
+.cats .tab-group .tab-caret{
+  flex:0 0 auto;
+  display:grid;place-items:center;
+  padding:0 10px;
+  border:0;box-shadow:none;background:transparent;
+  border-radius:0;
+  border-left:2px solid var(--border);
+  color:inherit;
+}
+.cats .tab-group .tab-caret:hover{
+  transform:none;box-shadow:none;background:rgba(255,255,255,.08);
+}
+.cats .tab-group.on .tab-caret:hover{background:rgba(0,0,0,.08)}
+.tab-caret svg{transition:transform .25s;display:block}
+.tab-caret[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* Subcats */
+.subcats{
+  display:none;
+  flex-wrap:wrap;gap:6px;
+  padding:0 0 0 4px;
+}
+.subcats.show{display:flex;animation:fadeDown .2s ease-out}
+.subcats button{
+  padding:7px 11px;
+  border-radius:5px;
+  font-family:var(--display);
+  font-size:11px;font-weight:700;
+  color:var(--text);
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:all .12s;
+  white-space:nowrap;
+}
+.subcats button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--border);background:var(--surface-3)}
+.subcats button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.subcats button.on{
+  background:var(--coral);color:#fff;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* Mobile: 2 cột rõ ràng, không kéo ngang */
+@media (max-width:900px){
+  .cats{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:8px;
+  }
+  .cats > button,
+  .cats .tab-group{
+    width:100%;
+    min-height:46px;
+  }
+  .cats > button{
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+    line-height:1.25;
+    padding:8px 8px;
+    font-size:11.5px;
+    gap:6px;
+  }
+  .cats .tab-group .tab-main{
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+    line-height:1.25;
+    padding:8px 4px 8px 8px;
+    font-size:11.5px;
+    gap:6px;
+  }
+  .cats .tab-group .tab-caret{
+    padding:0 8px;
+  }
+  .subcats{
+    padding:0;margin:0;
+    overflow:visible;
+  }
+  .subcats.show{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:6px;
+  }
+  .subcats button{
+    width:100%;min-width:0;
+    text-align:center;white-space:normal;
+    padding:7px 4px;
+    font-size:10.5px;
+  }
+}
+
+/* Support */
+.support{
+  display:flex;gap:10px;align-items:center;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  padding:8px;
+  border-radius:8px;
+  transition:transform .12s,box-shadow .12s;
+  margin-top:auto;
+}
+.support:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.support img{
+  width:42px;height:42px;
+  border-radius:6px;
+  border:2px solid var(--border);
+  object-fit:cover;
+  flex-shrink:0;
+  background:#fff;
+}
+.support span{
+  font-size:10.5px;font-weight:700;
+  color:var(--coral);
+  line-height:1.35;
+}
+
+/* ============ MAIN ============ */
+.main{
+  padding:24px;
+  display:flex;flex-direction:column;gap:16px;
+  min-width:0;
+}
+@media (max-width:900px){.main{padding:16px;gap:12px}}
+
+/* Notice */
+.notice{
+  background:var(--surface);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:8px;
+  padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start;
+}
+.notice-icon{
+  flex-shrink:0;
+  width:32px;height:32px;
+  border-radius:6px;
+  background:var(--coral);
+  color:#fff;
+  display:grid;place-items:center;
+  font-weight:800;font-size:16px;
+  border:2px solid var(--border);
+}
+.notice-content{flex:1;min-width:0}
+.notice h3{
+  margin:0 0 4px;
+  font-family:var(--display);
+  font-size:14px;font-weight:700;
+  letter-spacing:-.01em;line-height:1.3;
+}
+.notice p{
+  margin:0;
+  font-size:12.5px;color:var(--text-2);line-height:1.5;
+}
+
+/* Search */
+.search-wrap{
+  position:sticky;top:12px;z-index:40;
+}
+.search{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow);
+  padding:6px 6px 6px 14px;
+  border-radius:8px;
+  transition:box-shadow .15s;
+}
+.search:focus-within{
+  box-shadow:var(--shadow),0 0 0 3px var(--lime);
+}
 .search svg{flex:0 0 auto;color:var(--text-3)}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-family:inherit;font-size:15px;padding:10px 0}
+.search:focus-within svg{color:var(--lime)}
+.search input{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;
+  color:var(--text);font-family:var(--font);font-size:15px;padding:9px 0;
+}
 .search input::placeholder{color:var(--text-3)}
-.search button{border:0;cursor:pointer;font-weight:700;font-size:14px;color:var(--amber-ink);background:var(--amber);padding:11px 22px;border-radius:var(--r-pill);transition:transform .15s,filter .2s}
-.search button:hover{filter:brightness(1.07)}
-.search button:active{transform:scale(.96)}
+.search button{
+  background:var(--lime);color:var(--border);
+  border:2px solid var(--border);
+  box-shadow:2px 2px 0 var(--border);
+  padding:8px 16px;
+  border-radius:6px;
+  font-family:var(--display);
+  font-weight:800;font-size:12.5px;
+  letter-spacing:.02em;
+  transition:all .12s;
+}
+.search button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--border)}
+.search button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
 
-.suggestions{position:absolute;left:0;right:0;top:calc(100% + 8px);display:none;max-height:300px;overflow-y:auto;padding:6px;background:rgba(21,26,53,.97);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.suggestions.show{display:block}
-.sug-item{padding:10px 14px;border-radius:10px;cursor:pointer;font-size:14.5px;font-weight:500;color:var(--text)}
-.sug-item:hover,.sug-item.active{background:rgba(255,197,51,.16);color:var(--amber)}
-.sug-empty{padding:14px;text-align:center;color:var(--text-3);font-size:13px}
+.suggestions{
+  position:absolute;left:0;right:0;top:calc(100% + 8px);
+  display:none;max-height:320px;overflow-y:auto;
+  padding:6px;
+  background:var(--surface);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:8px;
+}
+.suggestions.show{display:block;animation:fadeDown .16s ease-out}
+.sug-item{
+  padding:9px 12px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:13.5px;font-weight:500;
+  color:var(--text);
+  transition:background .12s;
+}
+.sug-item:hover,.sug-item.active{
+  background:var(--lime);
+  color:var(--border);
+  font-weight:700;
+}
+.sug-empty{
+  padding:16px;text-align:center;
+  font-family:var(--mono);font-size:11.5px;
+  color:var(--text-3);
+}
 
-.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 2px 12px;margin-bottom:8px}
-.tags button{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:600;color:var(--text-2);background:var(--glass);border:1px solid var(--line);transition:background .2s,color .2s,border-color .2s,transform .15s}
-.tags button:hover{background:var(--glass-2);color:var(--text)}
-.tags button:active{transform:scale(.96)}
-.tags button.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
-.tags .dot{width:8px;height:8px;border-radius:50%}
+/* Result info */
+.result-info{
+  margin:0;
+  font-family:var(--mono);
+  font-size:11px;font-weight:500;
+  color:var(--text-3);
+  letter-spacing:.08em;text-transform:uppercase;
+}
+.result-info b{color:var(--lime);font-weight:700}
 
-/* Tab Blox Fruits có mũi tên + tab con */
-.tags .split{display:inline-flex;align-items:stretch;border-radius:var(--r-pill);background:var(--glass);border:1px solid var(--line);overflow:hidden;transition:background .2s,border-color .2s}
-.tags .split button{background:transparent;border:0;border-radius:0}
-.tags .split button:hover{background:rgba(255,255,255,.08)}
-.tags .split .arrow{padding:9px 12px 9px 8px;gap:0}
-.tags .split .arrow svg{transition:transform .2s}
-.tags .split .arrow.open svg{transform:rotate(180deg)}
-.tags .split.on{background:var(--amber);border-color:var(--amber)}
-.tags .split.on button{color:var(--amber-ink)}
-.tags .split.on button:hover{background:rgba(0,0,0,.08);color:var(--amber-ink)}
+/* ============ LIST ============ */
+.list{
+  display:flex;flex-direction:column;gap:10px;
+}
+@media (max-width:900px){
+  .list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+}
+@media (max-width:480px){
+  .list{gap:8px}
+}
 
-.subtabs{display:flex;justify-content:center;gap:8px;margin:-2px 0 12px}
-.subtabs:empty{display:none}
-.subtabs button{padding:7px 14px;border-radius:var(--r-pill);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--text-2);background:var(--glass);border:1px solid var(--line);transition:background .2s,color .2s,transform .15s;animation:subIn .2s ease-out}
-.subtabs button:hover{background:var(--glass-2);color:var(--text)}
-.subtabs button:active{transform:scale(.96)}
-.subtabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
-@keyframes subIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* Card */
+.card{
+  background:var(--surface);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:8px;
+  padding:10px;
+  display:grid;
+  grid-template-columns:130px 1fr;
+  gap:14px;
+  align-items:stretch;
+  transition:transform .15s,box-shadow .15s;
+}
+.card:hover{
+  transform:translate(-3px,-3px);
+  box-shadow:7px 7px 0 var(--border);
+}
 
-.result-info{margin:0 2px 14px;color:var(--text-3);font-size:13px}
-
-/* Cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:var(--r-lg);transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(255,197,51,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg-2)}
-.thumb::before{content:"";position:absolute;inset:0;z-index:1;transition:opacity .35s;background:linear-gradient(90deg,#1a2042 25%,#262d5c 50%,#1a2042 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+.thumb{
+  position:relative;
+  border-radius:6px;
+  overflow:hidden;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  aspect-ratio:16/10;
+}
+.thumb::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  transition:opacity .3s;
+  background:linear-gradient(90deg,#1a1a1a 25%,#2a2a2a 50%,#1a1a1a 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.3s infinite;
+}
 .thumb.loaded::before{opacity:0;pointer-events:none}
 @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
-.thumb img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .35s,transform .5s}
+.thumb img{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  object-fit:cover;object-position:center top;
+  opacity:0;transition:opacity .35s;
+  display:block;
+}
 .thumb img.img-ready{opacity:1}
-.card:hover .thumb img{transform:scale(1.05)}
-.thumb::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(14,18,38,.7),transparent)}
-.placeholder{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:0 10px;text-align:center;font-weight:700;font-size:13px;color:var(--text-2)}
+.card:hover .thumb img{filter:brightness(1.1)}
+.placeholder{
+  position:relative;z-index:2;
+  height:100%;display:grid;place-items:center;
+  padding:8px;text-align:center;
+  font-family:var(--mono);
+  font-size:10.5px;font-weight:700;
+  color:var(--text-3);
+  letter-spacing:.05em;text-transform:uppercase;
+}
 
-.body{display:flex;flex-direction:column;flex:1;padding:14px}
-.hub{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.game{display:inline-block;align-self:flex-start;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.3;color:#ffd7e8;background:rgba(255,95,162,.16);border:1px solid rgba(255,95,162,.35);padding:4px 10px;border-radius:var(--r-pill)}
-.actions{margin-top:auto;padding-top:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
-.btn{display:flex;align-items:center;justify-content:center;padding:10px 8px;border-radius:12px;font-size:13px;font-weight:700;transition:transform .15s,filter .2s,background .2s}
-.btn:active{transform:scale(.96)}
-.btn-main{background:linear-gradient(135deg,var(--amber),#ffa62b);color:var(--amber-ink);box-shadow:0 6px 16px rgba(255,166,43,.25)}
-.btn-main:hover{filter:brightness(1.08)}
-.btn-sub{background:var(--glass-2);border:1px solid var(--line);color:var(--text)}
-.btn-sub:hover{background:rgba(255,255,255,.15)}
+/* Body */
+.body{
+  display:grid;
+  grid-template-columns:1fr auto;
+  grid-template-rows:auto auto;
+  grid-template-areas:
+    "hub actions"
+    "game actions";
+  gap:6px 12px;
+  align-items:center;
+  min-width:0;
+}
+.hub{
+  grid-area:hub;
+  margin:0;
+  font-family:var(--display);
+  font-size:17px;font-weight:700;
+  letter-spacing:-.01em;line-height:1.25;
+  color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;
+  transition:color .15s;
+}
+.card:hover .hub{color:var(--lime)}
+.game{
+  grid-area:game;
+  align-self:start;
+  justify-self:start;
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);
+  font-size:10px;font-weight:700;
+  color:var(--coral);
+  background:rgba(255,90,54,.12);
+  border:2px solid var(--coral);
+  padding:2px 7px;
+  border-radius:4px;
+  letter-spacing:.03em;text-transform:uppercase;
+  line-height:1.3;
+  max-width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.actions{
+  grid-area:actions;
+  align-self:center;
+  display:flex;
+  gap:6px;
+}
+.actions.single{grid-template-columns:1fr}
 
-.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--text-2);background:var(--glass);border:1px dashed var(--line);border-radius:var(--r-lg)}
-.empty strong{display:block;font-size:17px;color:var(--text);margin-bottom:6px}
+.btn{
+  display:inline-flex;
+  align-items:center;justify-content:center;
+  padding:8px 14px;
+  border-radius:6px;
+  font-family:var(--display);
+  font-weight:800;font-size:11.5px;
+  letter-spacing:.03em;
+  border:2px solid var(--border);
+  box-shadow:2px 2px 0 var(--border);
+  transition:all .12s;
+  white-space:nowrap;
+  text-align:center;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.btn-main{
+  background:var(--lime);
+  color:var(--border);
+}
+.btn-main:hover{
+  background:var(--lime-dark);
+  transform:translate(-2px,-2px);
+  box-shadow:4px 4px 0 var(--border);
+}
+.btn-sub{
+  background:var(--surface-2);
+  color:var(--text);
+}
+.btn-sub:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:4px 4px 0 var(--border);
+  background:var(--surface-3);
+}
+
+/* Mobile card */
+@media (max-width:900px){
+  .card{
+    grid-template-columns:1fr;
+    gap:0;
+    padding:0;
+    align-items:stretch;
+  }
+  .thumb{
+    border:0;
+    border-bottom:2px solid var(--border);
+    border-radius:6px 6px 0 0;
+    aspect-ratio:16/9;
+  }
+  .body{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    grid-template-areas:
+      "hub"
+      "game"
+      "actions";
+    padding:10px;
+    gap:6px;
+    align-items:stretch;
+  }
+  .hub{font-size:14px}
+  .game{font-size:9.5px;padding:2px 6px}
+  .actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    margin-top:4px;
+  }
+  .actions.single{grid-template-columns:1fr}
+  .btn{
+    padding:8px 6px;
+    font-size:10.5px;
+    box-shadow:2px 2px 0 var(--border);
+  }
+}
+
+/* Empty */
+.empty{
+  grid-column:1/-1;
+  background:var(--surface);
+  border:2px dashed var(--border-soft);
+  border-radius:8px;
+  padding:48px 20px;
+  text-align:center;
+}
+.empty-icon{
+  width:56px;height:56px;
+  margin:0 auto 14px;
+  border-radius:10px;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;
+  font-size:24px;
+}
+.empty strong{
+  display:block;
+  font-family:var(--display);
+  font-size:16px;font-weight:700;
+  color:var(--text);
+  margin-bottom:6px;
+}
+.empty p{
+  margin:0;
+  font-size:13px;
+  color:var(--text-2);
+  line-height:1.55;
+}
 
 /* Pagination */
-.pagination{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:32px}
-.pagination button{min-width:40px;height:40px;padding:0 14px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;color:var(--text);background:var(--glass);border:1px solid var(--line);transition:background .2s,transform .15s}
-.pagination button:hover:not(:disabled){background:var(--glass-2)}
-.pagination button:active:not(:disabled){transform:scale(.95)}
-.pagination button.active{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
-.pagination button:disabled{opacity:.35;cursor:not-allowed}
-
-@media (max-width:560px){
-  .top{padding-top:36px}
-  .support{width:70px;top:10px;right:10px}
-  .support span{font-size:9.5px;padding:3px 7px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .body{padding:10px}
-  .hub{font-size:15px}
-  .game{font-size:11px;padding:3px 8px}
-  .actions{grid-template-columns:1fr;gap:6px}
-  .btn{padding:9px 6px;font-size:12px}
-  .tags{gap:6px}
-  .tags button{padding:8px 12px;font-size:12px;gap:6px}
-  .tags .split .arrow{padding:8px 10px 8px 6px}
-  .pagination{gap:4px}
-  .pagination button{min-width:34px;height:36px;padding:0 8px;font-size:13px}
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:20px;
 }
+.pagination button{
+  min-width:38px;height:38px;
+  padding:0 12px;
+  border-radius:6px;
+  font-family:var(--display);
+  font-size:13px;font-weight:700;
+  color:var(--text);
+  background:var(--surface);
+  border:2px solid var(--border);
+  box-shadow:2px 2px 0 var(--border);
+  transition:all .12s;
+}
+.pagination button:hover:not(:disabled){
+  transform:translate(-2px,-2px);
+  box-shadow:4px 4px 0 var(--border);
+}
+.pagination button:active:not(:disabled){
+  transform:translate(2px,2px);
+  box-shadow:0 0 0 var(--border);
+}
+.pagination button.active{
+  background:var(--lime);
+  color:var(--border);
+}
+.pagination button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+@media (max-width:900px){
+  .pagination{gap:4px;margin-top:16px}
+  .pagination button{min-width:34px;height:34px;padding:0 8px;font-size:12px}
+}
+
+/* ============ MODAL ============ */
+.modal{
+  position:fixed;inset:0;z-index:100;
+  display:none;
+  align-items:center;justify-content:center;
+  padding:20px;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+}
+.modal.show{display:flex;animation:fadeIn .18s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  position:relative;
+  width:100%;max-width:360px;
+  padding:28px 24px 22px;
+  text-align:center;
+  background:var(--surface);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-lg);
+  border-radius:10px;
+  animation:pop .22s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.modal-icon{
+  width:52px;height:52px;
+  margin:0 auto 16px;
+  border-radius:10px;
+  background:var(--lime);
+  color:var(--border);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;
+  font-size:24px;font-weight:800;
+}
+.modal-box p{
+  margin:0 0 22px;
+  font-size:14.5px;line-height:1.55;font-weight:600;
+  color:var(--text);
+}
+.modal-box .btn{
+  width:100%;
+  padding:13px;
+  font-size:14px;
+}
+.modal-x{
+  position:absolute;
+  top:10px;right:12px;
+  width:32px;height:32px;
+  border-radius:6px;
+  font-size:20px;line-height:1;
+  color:var(--text-2);
+  transition:all .12s;
+}
+.modal-x:hover{
+  background:var(--surface-2);
+  color:var(--text);
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -184,59 +834,84 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 0}
   <source src="./nhac.mp3" type="audio/mp3">
 </audio>
 
-<header class="top">
-  <div class="support">
-    <img src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FWNy4m01H%2FIMG-5965.jpg&w=240&h=240&fit=cover&output=webp&q=80" alt="Ủng hộ ad" decoding="async" fetchpriority="high">
-    <span>Ai Kh Bt Vượt IB 2K 1 Link</span>
-  </div>
+<div class="layout">
 
-  <div class="avatar" id="avatarFrame">
-    <img src="https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2FPainPH10%2F1%2Frefs%2Fheads%2Fmain%2FIMG_4609.jpeg&w=200&output=webp&q=80" alt="Pain Script" decoding="async" fetchpriority="high">
-  </div>
-  <h2 class="name">Pain Script</h2>
-
-  <button class="player" id="playerWidget" type="button" onclick="manualPlayTrigger()" aria-label="Bật hoặc tắt nhạc nền">
-    <span class="play-btn" id="iconBadge">▶</span>
-    <span class="player-info">
-      <span class="player-title">Người Im Lặng Gặp Người Hay Nói</span>
-      <span class="player-sub" id="audioStatus">Chạm 1 lần để bật nhạc</span>
-    </span>
-    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  </button>
-
-  <div class="social">
-    <a class="yt" href="https://www.youtube.com/@PainPHOne1" target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.27 5 12 5 12 5s-6.27 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.78 2 12 2 12s0 3.22.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.73 19 12 19 12 19s6.27 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.22 22 12 22 12s0-3.22-.4-4.8zM10 15V9l5.2 3z"/></svg>
-      YouTube
-    </a>
-    <a class="tt" href="https://www.tiktok.com/@0painph10?_r=1&_t=ZS-9AcqbYeLDCD" target="_blank" rel="noopener">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82a5.19 5.19 0 0 0 3.4 1.25V10a8.1 8.1 0 0 1-3.53-.86v5.48a6.15 6.15 0 1 1-6.15-6.15c.34 0 .67.03 1 .09v3.15a3.05 3.05 0 1 0 2.15 2.91V2h2.98a5.19 5.19 0 0 0 .15 3.82z"/></svg>
-      TikTok
-    </a>
-  </div>
-</header>
-
-<main>
-  <section class="notice">
-    <h1>Script game nào chưa update hoặc lỗi, nhắn TikTok ad để lấy script mới</h1>
-    <p>Khi tìm kiếm, hãy gõ tên game bằng tiếng Anh. Nếu chưa biết tên tiếng Anh, xem lại caption video, ad có ghi tên game ở đó.</p>
-  </section>
-
-  <div class="search-wrap">
-    <div class="search">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm tên game hoặc hub..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm script">
-      <button id="go" type="button">Tìm</button>
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="avatar" id="avatarFrame">
+        <img src="https://wsrv.nl/?url=https%3A%2F%2Fraw.githubusercontent.com%2FPainPH10%2F1%2Frefs%2Fheads%2Fmain%2FIMG_4609.jpeg&w=200&output=webp&q=80" alt="Pain Script" decoding="async" fetchpriority="high">
+      </div>
+      <div class="brand-text">
+        <h1 class="name">PAIN SCRIPT</h1>
+        <p class="tagline">Roblox <b>//</b> Hub</p>
+      </div>
     </div>
-    <div class="suggestions" id="suggestions" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
-  </div>
 
-  <div class="tags" id="tags"></div>
-  <div class="subtabs" id="subtabs"></div>
-  <p class="result-info" id="resultInfo"></p>
-  <div class="grid" id="list"></div>
-  <div class="pagination" id="pagination"></div>
-</main>
+    <button class="player" id="playerWidget" type="button" onclick="manualPlayTrigger()" aria-label="Bật hoặc tắt nhạc nền">
+      <span class="play-btn" id="iconBadge">▶</span>
+      <span class="player-info">
+        <span class="player-title">Quên Em Trong Từng Cơn Đau</span>
+        <span class="player-sub" id="audioStatus">Chạm để bật</span>
+      </span>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+
+    <div class="social">
+      <a class="yt" href="https://www.youtube.com/@PainPHOne1" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.27 5 12 5 12 5s-6.27 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.78 2 12 2 12s0 3.22.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.73 19 12 19 12 19s6.27 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.22 22 12 22 12s0-3.22-.4-4.8zM10 15V9l5.2 3z"/></svg>
+        YouTube
+      </a>
+      <a class="tt" href="https://www.tiktok.com/@0painph10?_r=1&_t=ZS-9AcqbYeLDCD" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82a5.19 5.19 0 0 0 3.4 1.25V10a8.1 8.1 0 0 1-3.53-.86v5.48a6.15 6.15 0 1 1-6.15-6.15c.34 0 .67.03 1 .09v3.15a3.05 3.05 0 1 0 2.15 2.91V2h2.98a5.19 5.19 0 0 0 .15 3.82z"/></svg>
+        TikTok
+      </a>
+    </div>
+
+    <nav class="cats" id="tags" aria-label="Danh mục script"></nav>
+    <div class="subcats" id="subtags"></div>
+
+    <a class="support" href="#" onclick="return false" aria-label="Ủng hộ ad">
+      <img src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FWNy4m01H%2FIMG-5965.jpg&w=200&h=200&fit=cover&output=webp&q=80" alt="Ủng hộ ad" decoding="async" loading="lazy">
+      <span>Ai Kh Bt Vượt IB 2K 1 Link</span>
+    </a>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="notice">
+      <div class="notice-icon">!</div>
+      <div class="notice-content">
+        <h3>Script chưa update hoặc lỗi? Nhắn TikTok ad</h3>
+        <p>Gõ tên game bằng tiếng Anh. Nếu chưa biết tên tiếng Anh, xem lại caption video, ad có ghi tên game ở đó.</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Tìm tên game hoặc hub..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm script">
+        <button id="go" type="button">TÌM</button>
+      </div>
+      <div class="suggestions" id="suggestions" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
+    </div>
+
+    <p class="result-info" id="resultInfo"></p>
+    <div class="list" id="list"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalMsg">
+  <div class="modal-box">
+    <button class="modal-x" type="button" onclick="closeNotice()" aria-label="Đóng">&times;</button>
+    <div class="modal-icon">!</div>
+    <p id="modalMsg">Nếu link chính không được, đổi qua link phụ dùm mình nhé</p>
+    <a id="modalGo" class="btn btn-main" href="#" target="_blank" rel="noopener" onclick="closeNotice()">LẤY NGAY</a>
+  </div>
+</div>
 
 <script>
 /* ============ Audio ============ */
@@ -253,19 +928,19 @@ function activateAudioUI() {
   avatarFrame.classList.add('playing');
   playerWidget.classList.add('playing');
   iconBadge.innerText = '♫';
-  audioStatus.innerText = 'Đang phát • Chạm để tắt';
+  audioStatus.innerText = 'Đang phát • Chạm tắt';
 }
 function deactivateAudioUI() {
   isPlaying = false; userPaused = true;
   avatarFrame.classList.remove('playing');
   playerWidget.classList.remove('playing');
   iconBadge.innerText = '▶';
-  audioStatus.innerText = 'Nhạc đã tắt • Chạm để bật';
+  audioStatus.innerText = 'Chạm để bật';
 }
 function tryAutoplay() {
   if (userPaused) return;
   audio.play().then(() => { activateAudioUI(); removeInteractionListeners(); })
-    .catch(() => { audioStatus.innerText = 'Chạm để bật nhạc'; });
+    .catch(() => { audioStatus.innerText = 'Chạm để bật'; });
 }
 function unlockAndPlay() {
   if (userPaused || isPlaying) return;
@@ -303,27 +978,197 @@ function fastCDN(url){
 }
 
 /* ============ Data ============ */
-/* >>> DÁN NGUYÊN DANH SÁCH SCRIPTS CŨ CỦA BẠN VÀO ĐÂY (từ {id: 1, ...} đến hết {id: 158, ...}) <<< */
 const SCRIPTS = [
+  {id: 1, hub:"Nox Hub", game:"Vox Seas", c:"Tất Cả", link:"https://trafficso1.com/v1mg98Q", subLink:"https://gtraffic.io/L78QoHA", img:"https://i.ibb.co/PnHyb1S/IMG-6392.jpg"},
+  {id: 2, hub:"Rift", game:"Climb For Animals Eggs", c:"Tất Cả", link:"https://trafficso1.com/9Qo1Wvj", subLink:"https://gtraffic.io/8LQAoUh", img:"https://i.ibb.co/2Y8wSqpK/IMG-5037.jpg"},
+  {id: 3, hub:"N-Hook", game:"Solve The Cube", c:"Tất Cả", link:"https://trafficso1.com/Q91vv4j", subLink:"https://gtraffic.io/AWQoJy8", img:"https://i.ibb.co/VpMX4kjS/IMG-5068.jpg"},
+  {id: 4, hub:"Fishy Hub", game:"Realistic Ragdoll MMA", c:"Tất Cả", link:"https://trafficso1.com/R9vQj12", subLink:"https://gtraffic.io/oAaVZQ8", img:"https://i.ibb.co/WvdY87Hm/IMG-6627.jpg"},
+  {id: 5, hub:"Sell Lemons", game:"", c:"Tất Cả", link:"https://trafficso1.com/Q8v2CL9", subLink:"https://gtraffic.io/QoX8bAx", img:"https://i.ibb.co/23gMZnfC/IMG-5049.jpg"},
+  {id: 6, hub:"Furmix Hub", game:"Bike For Egg", c:"Tất Cả", link:"https://trafficso1.com/792QvJE", subLink:"https://gtraffic.io/CfAQoE8", img:"https://i.ibb.co/wN6hS8hn/8-D6-ED3-EA-E99-B-405-F-BFC9-0-EC1-EF5-AA4-D2.jpg"},
+  {id: 7, hub:"Dynex Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/LLvQQ29", subLink:"https://gtraffic.io/io8JQXA", img:"https://i.ibb.co/0yJtJGs4/IMG-7514.jpg"},
+  {id: 8, hub:"MorthUp", game:"", c:"Tất Cả", link:"https://trafficso1.com/f9bQAv2", subLink:"https://gtraffic.io/QolAl98", img:"https://i.ibb.co/BVyhFWQK/IMG-4735.jpg"},
+  {id: 9, hub:"Pn Hub", game:"My Dino Life", c:"Tất Cả", link:"https://trafficso1.com/c9v2j6Q", subLink:"https://gtraffic.io/8oQnpAO", img:"https://i.ibb.co/tMYG0Xf7/IMG-5818.jpg"},
+  {id: 10, hub:"Atlas Hub", game:"Jurassic Blocky", c:"Tất Cả", link:"https://trafficso1.com/09AANHQ", subLink:"https://gtraffic.io/faAhQHA", img:"https://i.ibb.co/Vc7cR1Wq/IMG-7855.jpg"},
+  {id: 11, hub:"KLZE Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/29qvQAo", subLink:"https://gtraffic.io/BAUr0Q8", img:"https://i.ibb.co/X1wbBFk/IMG-5718.jpg"},
+  {id: 12, hub:"Kero Hub", game:"Reverse Tower Defense", c:"Tất Cả", link:"https://trafficso1.com/FFAUA3Q", subLink:"https://gtraffic.io/BW4QPAF", img:"https://i.ibb.co/4RCf350B/IMG-7851.jpg"},
+  {id: 13, hub:"TTJY Hub", game:"Creatures Of Sonaria", c:"Tất Cả", link:"https://trafficso1.com/v39Qb3O", subLink:"https://gtraffic.io/u8r5_AQ", img:"https://i.ibb.co/HTCwPk3L/IMG-4743.jpg"},
+  {id: 14, hub:"Mystrix Hub", game:"Snipe For Animals", c:"Tất Cả", link:"https://trafficso1.com/93wQbCv", subLink:"https://gtraffic.io/dr89UQA", img:"https://i.ibb.co/bjnr4nPX/IMG-7540.jpg"},
+  {id: 15, hub:"Atlas Hub", game:"Primeval Earth", c:"Tất Cả", link:"https://trafficso1.com/-93vIQX", subLink:"https://gtraffic.io/AQDrC8y", img:"https://i.ibb.co/tSw9YF8/IMG-7856.jpg"},
+  {id: 16, hub:"Cybrion", game:"Deep Fishing", c:"Tất Cả", link:"https://trafficso1.com/mvQ39QA", subLink:"https://gtraffic.io/JG8GrQA", img:"https://i.ibb.co/pc6kh9R/IMG-5080.jpg"},
+  {id: 17, hub:"Adonis Hub", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/QXv9v73", subLink:"https://gtraffic.io/6IrvQ8A", img:"https://i.ibb.co/zWjyNnhp/IMG-5993.jpg"},
+  {id: 18, hub:"Dueling Grounds", game:"", c:"Tất Cả", link:"https://trafficso1.com/Q32voe9", subLink:"https://gtraffic.io/irN8QAA", img:"https://i.ibb.co/mCPQTwFt/IMG-4759.jpg"},
+  {id: 19, hub:"Cinder Hub", game:"Shadow Legends", c:"Tất Cả", link:"https://trafficso1.com/Qj9v3rA", subLink:"https://gtraffic.io/AiQQa8r", img:"https://i.ibb.co/r2k3gbpK/IMG-7220.jpg"},
+  {id: 20, hub:"AirFlow Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/QFv39qe", subLink:"https://gtraffic.io/SqQr8wA", img:"https://i.ibb.co/Ps0kCFGx/IMG-5804.jpg"},
+  {id: 21, hub:"Chnronix Hub", game:"lllegal Soccer", c:"Tất Cả", link:"https://trafficso1.com/94lvQ4-", subLink:"https://gtraffic.io/QA8WMrT", img:"https://i.ibb.co/QFcT41tD/IMG-4746.jpg"},
+  {id: 22, hub:"Generic Hub", game:"Pixel Blade", c:"Tất Cả", link:"https://trafficso1.com/Q9t4v8D", subLink:"https://gtraffic.io/A8QkTjr", img:"https://i.ibb.co/B5BfkzkR/IMG-4747.jpg"},
+  {id: 23, hub:"StarCrow Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/yXv49QJ", subLink:"https://gtraffic.io/B8WQArn", img:"https://i.ibb.co/Ps4J25BZ/IMG-4748.jpg"},
+  {id: 24, hub:"Mystrix Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://trafficso1.com/VvLb49Q", subLink:"https://gtraffic.io/QAm8vsE", img:"https://i.ibb.co/60wrxFrB/IMG-7533.jpg"},
+  {id: 25, hub:"Yuri", game:"Mechs vs Kaiju's Ragdoll", c:"Tất Cả", link:"https://trafficso1.com/d43J9Qv", subLink:"https://gtraffic.io/8QsH9A-", img:"https://i.ibb.co/XwyZB9H/IMG-7596.jpg"},
+  {id: 26, hub:"Cybrion", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/Qk9vB4d", subLink:"https://gtraffic.io/J85Q-As", img:"https://i.ibb.co/xtf1wrtc/IMG-4751.jpg"},
+  {id: 27, hub:"Barrage", game:"That Freekick Challenge", c:"Tất Cả", link:"https://trafficso1.com/9BvQ4t1", subLink:"https://gtraffic.io/GQ8MAsK", img:"https://i.ibb.co/k2Yk7t0j/IMG-4752.jpg"},
+  {id: 28, hub:"Pivot", game:"Tribes 3v3", c:"Tất Cả", link:"https://trafficso1.com/v9z4FLQ", subLink:"https://gtraffic.io/A8s_OQ3", img:"https://i.ibb.co/S79tXySR/IMG-5130.jpg"},
+  {id: 29, hub:"AirFlow Hub", game:"Huss Valley", c:"Tất Cả", link:"https://trafficso1.com/B5v94Q7", subLink:"https://gtraffic.io/s8RAQGZ", img:"https://i.ibb.co/C3g61642/IMG-5125.jpg"},
+  {id: 30, hub:"Khfresh", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/Ab5QXv9", subLink:"https://gtraffic.io/cA8smQn", img:"https://i.ibb.co/KcgvqpM3/IMG-4754.jpg"},
+  {id: 31, hub:"Niah Hub", game:"Kaiju Alpha", c:"Tất Cả", link:"https://trafficso1.com/95hCHvQ", subLink:"https://gtraffic.io/sjA_v8Q", img:"https://i.ibb.co/9HqVWfKX/IMG-4762.jpg"},
+  {id: 32, hub:"RBXZ", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/5tf9vkQ", subLink:"https://gtraffic.io/jSA81tQ", img:"https://i.ibb.co/Y71yJ1FZ/IMG-5215.jpg"},
+  {id: 33, hub:"Kira Hub Free", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/vz5ljQ9", subLink:"https://gtraffic.io/aD6At8Q", img:"https://i.ibb.co/cSX2gnBD/IMG-7424.jpg"},
+  {id: 34, hub:"Barrage", game:"Solve The Cube", c:"Tất Cả", link:"https://trafficso1.com/Qv9Qr5I", subLink:"https://gtraffic.io/t8A8QVM", img:"https://i.ibb.co/DDPW6SBq/IMG-5069.jpg"},
+  {id: 35, hub:"Survival A Million Monkey", game:"", c:"Tất Cả", link:"https://trafficso1.com/Nz9Q59v", subLink:"https://gtraffic.io/8B9tMQA", img:"https://i.ibb.co/DP5Lj5s0/IMG-4767.jpg"},
+  {id: 36, hub:"Ouroboros", game:"Burn Every Pixel", c:"Tất Cả", link:"https://trafficso1.com/Q9YJ64v", subLink:"https://gtraffic.io/8EQTtxA", img:"https://i.ibb.co/XxW6gRGt/IMG-7538.jpg"},
+  {id: 37, hub:"Luks Hub", game:"Chop A Forest", c:"Tất Cả", link:"https://trafficso1.com/vQ9ZeA6", subLink:"https://gtraffic.io/ARtQ6H8", img:"https://i.ibb.co/XxN6PDG4/IMG-4769.jpg"},
+  {id: 38, hub:"My Anime Mine", game:"", c:"Tất Cả", link:"https://trafficso1.com/vMH6f9Q", subLink:"https://gtraffic.io/tJNQ8cA", img:"https://i.ibb.co/5g4DGwp4/IMG-4770.jpg"},
+  {id: 39, hub:"AirFlow Hub", game:"Sell Fries", c:"Tất Cả", link:"https://trafficso1.com/v6QfNU9", subLink:"https://gtraffic.io/etQzA8M", img:"https://i.ibb.co/d46dj81Q/IMG-4771.jpg"},
+  {id: 40, hub:"Valinc Syndicate", game:"Evade", c:"Tất Cả", link:"https://trafficso1.com/Qvv6S9c", subLink:"https://gtraffic.io/GP8AtQh", img:"https://i.ibb.co/HTVgwzzb/IMG-4772.jpg"},
+  {id: 41, hub:"Plak", game:"Road To Area 51", c:"Tất Cả", link:"https://trafficso1.com/9Y1Qv76", subLink:"https://gtraffic.io/C8StAQ3", img:"https://i.ibb.co/hF9nNzZd/IMG-7303.jpg"},
+  {id: 42, hub:"Foxname", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/g9b0Qv6", subLink:"https://gtraffic.io/8iuQ-zA", img:"https://i.ibb.co/svG0dQKy/IMG-5978.jpg"},
+  {id: 43, hub:"Stockfish", game:"Rochess", c:"Tất Cả", link:"https://trafficso1.com/vBT6lQ9", subLink:"https://gtraffic.io/Q28yllA", img:"https://i.ibb.co/JWB55t04/IMG-5931.jpg"},
+  {id: 44, hub:"Tora Isme", game:"+1 Venom Evolution", c:"Tất Cả", link:"https://trafficso1.com/Qtv7962", subLink:"https://gtraffic.io/yoAlxQ8", img:"https://i.ibb.co/B2Q9BDhN/IMG-5549.jpg"},
+  {id: 45, hub:"Ringta", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/F4vQ6y9", subLink:"https://gtraffic.io/r2A8yQ-", img:"https://i.ibb.co/s9zvqsRQ/IMG-6317.jpg"},
+  {id: 46, hub:"RBXZ", game:"Deep Fishing", c:"Tất Cả", link:"https://trafficso1.com/Qvj92U7", subLink:"https://gtraffic.io/8A0yuQf", img:"https://i.ibb.co/gMzgqB6P/IMG-5103.jpg"},
+  {id: 47, hub:"Archivist Hub", game:"Vox Seas", c:"Tất Cả", link:"https://trafficso1.com/vPQ79V9", subLink:"https://gtraffic.io/kAwyg8Q", img:"https://i.ibb.co/fYvmDP67/IMG-6393.jpg"},
+  {id: 48, hub:"Slopix Hub", game:"Ball Vs Ball", c:"Tất Cả", link:"https://trafficso1.com/vGA9Q7K", subLink:"https://gtraffic.io/AyQcL8z", img:"https://i.ibb.co/KjpJBZdW/IMG-4780.jpg"},
+  {id: 49, hub:"Lumin Hub", game:"Hyper Realistic Ragdoll", c:"Tất Cả", link:"https://trafficso1.com/9vk37QP", subLink:"https://gtraffic.io/zA81tXQ", img:"https://i.ibb.co/4wKJFcYh/IMG-6718.jpg"},
+  {id: 50, hub:"Mystrix Hub", game:"Climb For Animals Eggs", c:"Tất Cả", link:"https://trafficso1.com/96vqX7Q", subLink:"https://gtraffic.io/-8cAz3Q", img:"https://i.ibb.co/G4Xwk4py/IMG-5038.jpg"},
+  {id: 51, hub:"RJR Kaitun Nhiệm Vụ Secret", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/8AQ9Rvw", subLink:"https://gtraffic.io/186QAzr", img:"https://i.ibb.co/wFWpg2y2/IMG-7435.jpg"},
+  {id: 52, hub:"Barrage", game:"8 Ball Duels", c:"Tất Cả", link:"https://trafficso1.com/v9QQ9m0", subLink:"https://gtraffic.io/_988zAQ", img:"https://i.ibb.co/RkdJRvNG/IMG-4815.jpg"},
+  {id: 53, hub:"Mirage Hub", game:"Untitled Boxing Game", c:"Tất Cả", link:"https://trafficso1.com/895v9QY", subLink:"https://gtraffic.io/QEBzL8A", img:"https://i.ibb.co/nqYvvCkx/IMG-4836.jpg"},
+  {id: 54, hub:"Alexandria", game:"Be A Soccer Manager", c:"Tất Cả", link:"https://trafficso1.com/QT9EvK9", subLink:"https://gtraffic.io/Qpx8DAz", img:"https://i.ibb.co/SDyLr4Sz/IMG-5657.jpg"},
+  {id: 55, hub:"StarCrow Hub", game:"Anime Ability Arena", c:"Tất Cả", link:"https://trafficso1.com/99_KvKQ", subLink:"https://gtraffic.io/zq88AGQ", img:"https://i.ibb.co/gLBc2shY/IMG-4939.jpg"},
+  {id: 56, hub:"RJR Kaitun Godhuman", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/v9Q9fQ8", subLink:"https://gtraffic.io/FJKQ8zA", img:"https://i.ibb.co/QFfmw718/IMG-7448.jpg"},
+  {id: 57, hub:"Ajjans", game:"Break And Steal An Egg", c:"Tất Cả", link:"https://trafficso1.com/Q-X99Nv", subLink:"https://gtraffic.io/QNA8PEz", img:"https://i.ibb.co/cS97rfPk/IMG-4967.jpg"},
+  {id: 58, hub:"Barrage", game:"Backseat Rally", c:"Tất Cả", link:"https://trafficso1.com/Q9Te9Nv", subLink:"https://gtraffic.io/AYz8gQR", img:"https://i.ibb.co/XfxBLrv5/IMG-4943.jpg"},
+  {id: 59, hub:"MeritHub", game:"Skywars", c:"Tất Cả", link:"https://trafficso1.com/9ju9evQ", subLink:"https://gtraffic.io/QU8uBAz", img:"https://i.ibb.co/HDxJ3Jyv/IMG-5200.jpg"},
+  {id: 60, hub:"RBXZ", game:"Bike Universe", c:"Tất Cả", link:"https://trafficso1.com/99QvrKw", subLink:"https://gtraffic.io/QTe8WAz", img:"https://i.ibb.co/XrcH2LmV/IMG-5405.jpg"},
+  {id: 61, hub:"Corvus", game:"Blue Lock Farm", c:"Tất Cả", link:"https://trafficso1.com/t959vQ-", subLink:"https://gtraffic.io/lz8pAQY", img:"https://i.ibb.co/6J4q2vWg/IMG-5268.jpg"},
+  {id: 62, hub:"ddariuspr", game:"Dont Splash", c:"Tất Cả", link:"https://trafficso1.com/JvA9AQx", subLink:"https://gtraffic.io/8cz9AaQ", img:"https://i.ibb.co/FbRzJVyW/IMG-5306.jpg"},
+  {id: 63, hub:"Mystrix", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/IvQC9A9", subLink:"https://gtraffic.io/gA8QzKP", img:"https://i.ibb.co/KjwWTLKr/IMG-5347.jpg"},
+  {id: 64, hub:"Mystrix", game:"Bike For Egg", c:"Tất Cả", link:"https://trafficso1.com/Q7AvgY9", subLink:"https://gtraffic.io/QQAzi98", img:"https://i.ibb.co/HT34cDfz/IMG-5355.jpg"},
+  {id: 65, hub:"Vyn Hub", game:"Road To Area 51", c:"Tất Cả", link:"https://trafficso1.com/ALQB_oN", subLink:"https://gtraffic.io/BA5_lBQ", img:"https://i.ibb.co/3JtLRvm/IMG-7827.jpg"},
+  {id: 66, hub:"UB Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vJQA9y_", subLink:"https://gtraffic.io/AmAQzT8", img:"https://i.ibb.co/fd68gw4Z/IMG-5394.jpg"},
+  {id: 67, hub:"Mystrix", game:"Bike Universe", c:"Tất Cả", link:"https://trafficso1.com/B2zQSv9", subLink:"https://gtraffic.io/QVojA8z", img:"https://i.ibb.co/jZ8FtnZ4/IMG-5406.jpg"},
+  {id: 68, hub:"Sottoro", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/v99j_BQ", subLink:"https://gtraffic.io/zqioQ8A", img:"https://i.ibb.co/M5B82P4N/IMG-5433.jpg"},
+  {id: 69, hub:"Barrage", game:"Ride Storm", c:"Tất Cả", link:"https://trafficso1.com/Qv9EBqy", subLink:"https://gtraffic.io/8zQsxAv", img:"https://i.ibb.co/G4Hw0pWF/IMG-5444.jpg"},
+  {id: 70, hub:"RobScript", game:"Fake An Egg", c:"Tất Cả", link:"https://trafficso1.com/kPKv9QB", subLink:"https://gtraffic.io/AQzv8M5", img:"https://i.ibb.co/pjq2vhYd/IMG-5468.jpg"},
+  {id: 71, hub:"Smooth Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/_vQP99Q", subLink:"https://gtraffic.io/ZQxAc8z", img:"https://i.ibb.co/s951gJPK/IMG-5484.jpg"},
+  {id: 72, hub:"Akkiwi", game:"Steal A Pet And Ride It", c:"Tất Cả", link:"https://trafficso1.com/Q9RKQv7", subLink:"https://gtraffic.io/zYgAQz8", img:"https://i.ibb.co/nNf7YQmW/IMG-5499.jpg"},
+  {id: 73, hub:"Zynex Hub", game:"Fish It", c:"Tất Cả", link:"https://trafficso1.com/QEz9evQ", subLink:"https://gtraffic.io/_4XQ08A", img:"https://i.ibb.co/BVjbV2f0/IMG-5526.jpg"},
+  {id: 74, hub:"Helio Hub", game:"Storage Hunters Open World", c:"Tất Cả", link:"https://trafficso1.com/9QEgvQ9", subLink:"https://gtraffic.io/AQQ8_r3", img:"https://i.ibb.co/HTDTKvpb/IMG-5596.jpg"},
+  {id: 75, hub:"Axon Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/9yv2QQ5", subLink:"https://gtraffic.io/_aAQ8-5", img:"https://i.ibb.co/RTKZCvQ1/IMG-5622.jpg"},
+  {id: 76, hub:"MoonDiety", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vQPvvw9", subLink:"https://gtraffic.io/8vAQ_7c", img:"https://i.ibb.co/G4FxN5FR/IMG-7495.jpg"},
+  {id: 77, hub:"Solo Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/vu9PPpQ", subLink:"https://gtraffic.io/AoQO_A8", img:"https://i.ibb.co/vxnpD4vK/IMG-5645.jpg"},
+  {id: 78, hub:"Rs Hub", game:"RoWorld", c:"Tất Cả", link:"https://trafficso1.com/QVkvY9P", subLink:"https://gtraffic.io/DAQ98_X", img:"https://i.ibb.co/nqHLhxXh/IMG-5683.jpg"},
+  {id: 79, hub:"Multi Hub", game:"Bug Evolution", c:"Tất Cả", link:"https://trafficso1.com/Q9vaQPf", subLink:"https://gtraffic.io/_2Q8AaF", img:"https://i.ibb.co/Swp8gkT4/IMG-6331.jpg"},
+  {id: 80, hub:"Axon Hub", game:"Run a Restaurant!", c:"Tất Cả", link:"https://trafficso1.com/9OaQvOj", subLink:"https://gtraffic.io/I8AQn0_", img:"https://i.ibb.co/ksxD5nNd/IMG-6648.jpg"},
+  {id: 81, hub:"Nobulem.wtf", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/vI9QfOO", subLink:"https://gtraffic.io/_8JQAAw", img:"https://i.ibb.co/v4WVv9hT/IMG-6192.jpg"},
+  {id: 82, hub:"Akkiwi", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/sCOQ3v9", subLink:"https://gtraffic.io/QA_8M_4", img:"https://i.ibb.co/VnsdkB3/IMG-5740.jpg"},
+  {id: 83, hub:"Tora Isme", game:"Survive Your Ideas", c:"Tất Cả", link:"https://trafficso1.com/XbQOv79", subLink:"https://gtraffic.io/_Q18NyA", img:"https://i.ibb.co/LzMphxvf/IMG-5777.jpg"},
+  {id: 84, hub:"Axon Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/UO9oQv2", subLink:"https://gtraffic.io/QQA8_pb", img:"https://i.ibb.co/pvjd6Qmf/IMG-6886.jpg"},
+  {id: 85, hub:"Zee Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/Qyqv9Nf", subLink:"https://gtraffic.io/QYAT_86", img:"https://i.ibb.co/prZcj2Hj/IMG-5884.jpg"},
+  {id: 86, hub:"Wukong Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/6p9vQNN", subLink:"https://gtraffic.io/WW8FQA_", img:"https://i.ibb.co/21JhG6x5/IMG-5944.jpg"},
+  {id: 87, hub:"Xeioa", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/NvdkQ9X", subLink:"https://gtraffic.io/aQ_8A0d", img:"https://i.ibb.co/r2ysfvMC/IMG-5954.jpg"},
+  {id: 88, hub:"Yuri", game:"Fish Evolve", c:"Tất Cả", link:"https://trafficso1.com/AuQABkA", subLink:"https://gtraffic.io/Qu1BATP", img:"https://i.ibb.co/5WDc144y/IMG-7824.jpg"},
+  {id: 89, hub:"LNR Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/ZMvQNw9", subLink:"https://gtraffic.io/_eQ8AUK", img:"https://i.ibb.co/mVdsb7Y0/IMG-6024.jpg"},
+  {id: 90, hub:"Adonis Hub", game:"Throw A Seed", c:"Tất Cả", link:"https://trafficso1.com/v9QPNvs", subLink:"https://gtraffic.io/8Ljg_QA", img:"https://i.ibb.co/1tZd1Bwf/IMG-6045.jpg"},
+  {id: 91, hub:"RBXZ", game:"Driving Empire", c:"Tất Cả", link:"https://trafficso1.com/9NzQJvV", subLink:"https://gtraffic.io/_8eiA5Q", img:"https://i.ibb.co/xKcFFMMr/IMG-6314.jpg"},
+  {id: 92, hub:"Spectrum", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/QN9DvNr", subLink:"https://gtraffic.io/_AAGQ8m", img:"https://i.ibb.co/fYwhGFht/IMG-6114.jpg"},
+  {id: 93, hub:"Dynex Hub Kaitun Godhuman", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/Qv7N_i9", subLink:"https://gtraffic.io/Q_8NoAS", img:"https://i.ibb.co/9kLvYk3L/IMG-7544.jpg"},
+  {id: 94, hub:"Core. Xyz", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/N19vJQ3", subLink:"https://gtraffic.io/rW_CQA8", img:"https://i.ibb.co/Z60HNPFT/IMG-6150.jpg"},
+  {id: 95, hub:"MoonDiety", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/0MU9Qyv", subLink:"https://gtraffic.io/t_8gQsA", img:"https://i.ibb.co/Gf6j1y4p/IMG-6156.jpg"},
+  {id: 96, hub:"Lumin Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/pvMIQr9", subLink:"https://gtraffic.io/_wAL89Q", img:"https://i.ibb.co/HfkP3R9W/IMG-6169.jpg"},
+  {id: 97, hub:"Cryonix Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/MPv9m6Q", subLink:"https://gtraffic.io/QAEy_8N", img:"https://i.ibb.co/tppFzr69/IMG-6227.jpg"},
+  {id: 98, hub:"Mythios", game:"Ant Evolution", c:"Tất Cả", link:"https://trafficso1.com/ZQUvfM9", subLink:"https://gtraffic.io/7A_8Q-q", img:"https://i.ibb.co/1G96fvNd/IMG-6329.jpg"},
+  {id: 99, hub:"RBXZ", game:"FERAL Animal Survival", c:"Tất Cả", link:"https://trafficso1.com/vQM_XI9", subLink:"https://gtraffic.io/8-kQA1G", img:"https://i.ibb.co/3ytYLGxQ/IMG-6732.jpg"},
+  {id: 100, hub:"Void Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/M9vcQ9H", subLink:"https://gtraffic.io/A-3IT8Q", img:"https://i.ibb.co/mC1Lxr2G/IMG-6742.jpg"},
+  {id: 101, hub:"Kuzan Hub", game:"Paper To Plane", c:"Tất Cả", link:"https://trafficso1.com/Z598MvQ", subLink:"https://gtraffic.io/55Qa-A8", img:"https://i.ibb.co/0R7FHMmT/IMG-6292.jpg"},
+  {id: 102, hub:"Mystrix", game:"Driving Empire", c:"Tất Cả", link:"https://trafficso1.com/Hv9LQb-", subLink:"https://gtraffic.io/8JAJ-8Q", img:"https://i.ibb.co/N26N6tLC/IMG-7937.jpg"},
+  {id: 103, hub:"Multi Hub", game:"Ant Evolution", c:"Tất Cả", link:"https://trafficso1.com/9NdvLwQ", subLink:"https://gtraffic.io/AXAQ8-h", img:"https://i.ibb.co/DPgbgh55/IMG-6330.jpg"},
+  {id: 104, hub:"One Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/QTpz9Lv", subLink:"https://gtraffic.io/8-AeQDC", img:"https://i.ibb.co/PGmgQD84/IMG-6352.jpg"},
+  {id: 105, hub:"Mystrix", game:"Ragdoll Soccer", c:"Tất Cả", link:"https://trafficso1.com/vQV9XLk", subLink:"https://gtraffic.io/A-QiQE8", img:"https://i.ibb.co/wZc8RgF3/IMG-6382.jpg"},
+  {id: 106, hub:"Kryzen Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/bZQvL9L", subLink:"https://gtraffic.io/8H-ApQn", img:"https://i.ibb.co/HL9mbFXR/IMG-6361.jpg"},
+  {id: 107, hub:"Cryonix Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/QSvr9eL", subLink:"https://gtraffic.io/JmnQ8-A", img:"https://i.ibb.co/TqnCj1c7/IMG-5899.jpg"},
+  {id: 108, hub:"Axon Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/QhHLrv9", subLink:"https://gtraffic.io/189-QMA", img:"https://i.ibb.co/VWJCyQMc/IMG-6422.jpg"},
+  {id: 109, hub:"Atafami", game:"Kit Pvp Ffa", c:"Tất Cả", link:"https://trafficso1.com/LQAPH9v", subLink:"https://gtraffic.io/8AQ65O-", img:"https://i.ibb.co/hJssw5Gq/IMG-6444.jpg"},
+  {id: 110, hub:"FLS Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/N0QL9Lv", subLink:"https://gtraffic.io/EQQ8-bA", img:"https://i.ibb.co/GQ77b0kr/IMG-6455.jpg"},
+  {id: 111, hub:"Mos Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/vclK9Qy", subLink:"https://gtraffic.io/AVQS8a-", img:"https://i.ibb.co/0jgSmcY1/IMG-6472.jpg"},
+  {id: 112, hub:"Florix Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/cQyqK9v", subLink:"https://gtraffic.io/-8nUQ-A", img:"https://i.ibb.co/t6k3gSF/IMG-6532.jpg"},
+  {id: 113, hub:"Adonis Hub", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/xWuQv9K", subLink:"https://gtraffic.io/zU8QA-W", img:"https://i.ibb.co/rKKzbZfz/IMG-6545.jpg"},
+  {id: 114, hub:"Dracula Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/Qv1mq9H", subLink:"https://gtraffic.io/AQ-ZQ8z", img:"https://i.ibb.co/GfwZrvWS/IMG-6569.jpg"},
+  {id: 115, hub:"Kero Hub", game:"Cameraman Tower Defense", c:"Tất Cả", link:"https://trafficso1.com/QvTHE9f", subLink:"https://gtraffic.io/APb8Qw-", img:"https://i.ibb.co/QFsCwCS6/IMG-7736.jpg"},
+  {id: 116, hub:"Fake An Egg", game:"", c:"Tất Cả", link:"https://trafficso1.com/3HmQ9vZ", subLink:"https://gtraffic.io/-EdQA8s", img:"https://i.ibb.co/4wjf4P9j/IMG-4811.jpg"},
+  {id: 117, hub:"Kam Script", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/QTfbH9v", subLink:"https://gtraffic.io/QA5gR-8", img:"https://i.ibb.co/NGYMMR6/IMG-6610.jpg"},
+  {id: 118, hub:"CRAZY 8 Ball", game:"", c:"Tất Cả", link:"https://trafficso1.com/HJLQvN9", subLink:"https://gtraffic.io/v-QAC8h", img:"https://i.ibb.co/cSJkYw60/IMG-6691.jpg"},
+  {id: 119, hub:"Cryonix Hub", game:"FERAL Animal Survival", c:"Tất Cả", link:"https://trafficso1.com/CQHvp9v", subLink:"https://gtraffic.io/Pl2-AQ8", img:"https://i.ibb.co/NdQ8TkqQ/IMG-6731.jpg"},
+  {id: 120, hub:"Zenitsu Hub", game:"Half Punch", c:"Tất Cả", link:"https://trafficso1.com/G9K7HQv", subLink:"https://gtraffic.io/t8QA-nf", img:"https://i.ibb.co/DDWhVZvw/IMG-6757.jpg"},
+  {id: 121, hub:"Nousigi Hub", game:"Toilet Tower Defense", c:"Tất Cả", link:"https://trafficso1.com/0QLHA9v", subLink:"https://gtraffic.io/8AQptU-", img:"https://i.ibb.co/8Dr9k7V6/IMG-6798.jpg"},
+  {id: 122, hub:"Index", game:"Driving Empire", c:"Tất Cả", link:"https://trafficso1.com/vvGQR9h", subLink:"https://gtraffic.io/cQ8Ar-w", img:"https://i.ibb.co/N26BN5Qg/IMG-6825.jpg"},
+  {id: 123, hub:"Rift", game:"Barber Empire", c:"Tất Cả", link:"https://trafficso1.com/mGQ9bQv", subLink:"https://gtraffic.io/Q8ou8A-", img:"https://i.ibb.co/LDMHkcP3/IMG-6833.jpg"},
+  {id: 124, hub:"Reefhub", game:"Fish for Secret Animals!", c:"Tất Cả", link:"https://trafficso1.com/dGQvvL9", subLink:"https://gtraffic.io/Q8DAwj-", img:"https://i.ibb.co/QF48nQ2W/IMG-6844.jpg"},
+  {id: 125, hub:"Avantrix", game:"Shoot Arrows For Animals!", c:"Tất Cả", link:"https://trafficso1.com/RG93QvX", subLink:"https://gtraffic.io/yA88-vQ", img:"https://i.ibb.co/VWH5gXPq/IMG-6866.jpg"},
+  {id: 126, hub:"Lumin Hub", game:"Volley Bomb", c:"Tất Cả", link:"https://trafficso1.com/G9hvQCR", subLink:"https://gtraffic.io/_8--YQA", img:"https://i.ibb.co/Nd1VNq2d/IMG-6888.jpg"},
+  {id: 127, hub:"Skidhub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QsMH9Gv", subLink:"https://gtraffic.io/l901AVQ", img:"https://i.ibb.co/GvYWzprz/IMG-6910.jpg"},
+  {id: 128, hub:"Adonis Hub", game:"Snipe For Animals", c:"Tất Cả", link:"https://trafficso1.com/Qv9Q9yF", subLink:"https://gtraffic.io/A3Q09Au", img:"https://i.ibb.co/LhB3jtBC/IMG-7541.jpg"},
+  {id: 129, hub:"Iridium", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vFQ9ZrK", subLink:"https://gtraffic.io/409Q6TA", img:"https://i.ibb.co/PsMF1MWw/IMG-6943.jpg"},
+  {id: 130, hub:"Teddy Hub", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/9vpdFkQ", subLink:"https://gtraffic.io/A89gEQ0", img:"https://i.ibb.co/pjNpB4DS/IMG-6981.jpg"},
+  {id: 131, hub:"RJR Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QJz9Fev", subLink:"https://gtraffic.io/9A0QZAf", img:"https://i.ibb.co/99vsRJTZ/IMG-7010.jpg"},
+  {id: 132, hub:"Iridium", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/QnZv9FL", subLink:"https://gtraffic.io/pC0A29Q", img:"https://i.ibb.co/fGMXj2vF/IMG-7015.jpg"},
+  {id: 133, hub:"Cinder Hub", game:"One Block Horrors But Gun", c:"Tất Cả", link:"https://trafficso1.com/9wTiQFv", subLink:"https://gtraffic.io/F0-QsA9", img:"https://i.ibb.co/d1VkfsD/IMG-7037.jpg"},
+  {id: 134, hub:"KLZE Hub", game:"Drill to Earth's Core", c:"Tất Cả", link:"https://trafficso1.com/9QFFNvT", subLink:"https://gtraffic.io/Q6JJ0A9", img:"https://raw.githubusercontent.com/PainPH10/1/refs/heads/main/IMG_7076.jpeg"},
+  {id: 135, hub:"Axonic", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/BQE9EFv", subLink:"https://gtraffic.io/90LUAHQ", img:"https://raw.githubusercontent.com/PainPH10/1/refs/heads/main/IMG_7098.jpeg"},
+  {id: 136, hub:"Ks Hub", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/07F9Qfv", subLink:"https://gtraffic.io/9PI0sAQ", img:"https://i.ibb.co/mVNC6qN3/IMG-7105.jpg"},
+  {id: 137, hub:"Reefhub", game:"Throw An Egg Into Space", c:"Tất Cả", link:"https://trafficso1.com/9iNFQ0v", subLink:"https://gtraffic.io/Qn9k0RA", img:"https://i.ibb.co/xKJVbJ6s/IMG-7119.jpg"},
+  {id: 138, hub:"Mystrix", game:"Grow Wings", c:"Tất Cả", link:"https://trafficso1.com/vQjnsE9", subLink:"https://gtraffic.io/QATB0e9", img:"https://i.ibb.co/SwCV0tbq/IMG-7174.jpg"},
+  {id: 139, hub:"NSG", game:"PRIMAL Evolved", c:"Tất Cả", link:"https://trafficso1.com/ZEEv79Q", subLink:"https://gtraffic.io/Q0jV9A5", img:"https://i.ibb.co/ywCvRjh/IMG-7192.jpg"},
+  {id: 140, hub:"Realkid Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/9vQm8qE", subLink:"https://gtraffic.io/sQ9Az0X", img:"https://i.ibb.co/Rpd51Gjc/IMG-7202.jpg"},
+  {id: 141, hub:"Serennity Hub", game:"Fishing Master", c:"Tất Cả", link:"https://trafficso1.com/vQ9EM32", subLink:"https://gtraffic.io/39Zl0QA", img:"https://i.ibb.co/0ygFspWT/IMG-7239.jpg"},
+  {id: 142, hub:"Apel Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://trafficso1.com/xDvmAQ9", subLink:"https://gtraffic.io/QAwb09W", img:"https://i.ibb.co/V18bFJw/IMG-7351.jpg"},
+  {id: 143, hub:"RBXZ", game:"Operation Z-Day", c:"Tất Cả", link:"https://trafficso1.com/9rDQkCv", subLink:"https://gtraffic.io/AQ0e094", img:"https://i.ibb.co/cKfpB0cG/IMG-7271.jpg"},
+  {id: 144, hub:"RJR Nhặt Trái", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/D9DDjQv", subLink:"https://gtraffic.io/f0QU_A9", img:"https://i.ibb.co/JFdphmMm/IMG-7322.jpg"},
+  {id: 145, hub:"Solix Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://trafficso1.com/9DvZQD8", subLink:"https://gtraffic.io/Q0AFU9i", img:"https://i.ibb.co/yB6n0vQN/IMG-7350.jpg"},
+  {id: 146, hub:"Project Nyx", game:"Block Pvp", c:"Tất Cả", link:"https://trafficso1.com/QiD99vI", subLink:"https://gtraffic.io/QkA9KZ0", img:"https://i.ibb.co/XrhTdZVz/IMG-7365.jpg"},
+  {id: 147, hub:"RJR Menu Farm", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QD0v09p", subLink:"https://gtraffic.io/mQ9y0AA", img:"https://i.ibb.co/gLhnB5TH/IMG-7397.jpg"},
+  {id: 148, hub:"RJR Hop Boss", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/wvQkCZ9", subLink:"https://gtraffic.io/Q09oAm6", img:"https://i.ibb.co/NgQFHp5v/IMG-7472.jpg"},
+  {id: 149, hub:"Nights Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/rQ4C97v", subLink:"https://gtraffic.io/IA0r9vQ", img:"https://i.ibb.co/mF1PVBJW/IMG-7473.jpg"},
+  {id: 150, hub:"Teddy Hub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QHvNf9C", subLink:"https://gtraffic.io/Q9UAu0I", img:"https://i.ibb.co/KcDwZBdB/IMG-7494.jpg"},
+  {id: 151, hub:"MoonDiety", game:"Road To Area 51", c:"Tất Cả", link:"https://trafficso1.com/BCQy9uv", subLink:"https://gtraffic.io/OwA0QC9", img:"https://i.ibb.co/TB9PXMrW/IMG-7561.jpg"},
+  {id: 152, hub:"Ks Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QvJ59C8", subLink:"https://gtraffic.io/Q5A13A9", img:"https://i.ibb.co/50QtF9F/IMG-7587.jpg"},
+  {id: 153, hub:"Sable Hub", game:"Mechs vs Kaiju's Ragdoll", c:"Tất Cả", link:"https://trafficso1.com/p9ziQBv", subLink:"https://gtraffic.io/AHw19Q5", img:"https://i.ibb.co/8nKBcpVg/IMG-7591.jpg"},
+  {id: 154, hub:"Skypiea V1 Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/tIB9vQt", subLink:"https://gtraffic.io/917QliA", img:"https://i.ibb.co/FLMh1Lmw/IMG-7608.jpg"},
+  {id: 155, hub:"MoonDiety", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/nQGv9Bn", subLink:"https://gtraffic.io/A1hQA19", img:"https://i.ibb.co/JWGVbMwh/IMG-7637.jpg"},
+  {id: 156, hub:"MoonDiety", game:"Adopt Me", c:"Tất Cả", link:"https://trafficso1.com/iB9QvT4", subLink:"https://gtraffic.io/A9Q1Cc7", img:"https://i.ibb.co/NdXPMsVH/IMG-7644.jpg"},
+  {id: 157, hub:"MoonDiety", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QBcq09v", subLink:"https://gtraffic.io/9E1LAQ9", img:"https://i.ibb.co/jPVxXpDN/IMG-7643.jpg"},
+  {id: 158, hub:"Lucious Hub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/9BYvS9Q", subLink:"https://gtraffic.io/MG91dAQ", img:"https://i.ibb.co/WW7b0RP4/IMG-7666.jpg"},
+  {id: 159, hub:"Lucious Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/w9QxLY1", subLink:"https://gtraffic.io/A1T9JFQ", img:"https://i.ibb.co/sp8NYRd2/IMG-7691.jpg"},
+  {id: 160, hub:"Evolve A Pet", game:"", c:"Tất Cả", link:"https://trafficso1.com/a9bQew6", subLink:"https://gtraffic.io/L009QA1", img:"https://i.ibb.co/WWPxhBM7/IMG-7697.jpg"},
+  {id: 161, hub:"Lucious Hub Nhặt Trái", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/VQ9xyOd", subLink:"https://gtraffic.io/N8o19AQ", img:"https://i.ibb.co/k6q3qz2d/IMG-7704.jpg"},
+  {id: 162, hub:"MoonDiety", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://trafficso1.com/-9QoacP", subLink:"https://gtraffic.io/19APQ3E", img:"https://i.ibb.co/VYJ5MQVX/IMG-7731.jpg"},
+  {id: 163, hub:"MoonDiety", game:"Evade", c:"Tất Cả", link:"https://trafficso1.com/NQ-_9dX", subLink:"https://gtraffic.io/A1R9Qio", img:"https://i.ibb.co/JwLgbbW1/IMG-7733.jpg"},
+  {id: 164, hub:"Kero Hub", game:"Anime Pixel Defense", c:"Tất Cả", link:"https://trafficso1.com/YQGg9-J", subLink:"https://gtraffic.io/TAr1k9Q", img:"https://i.ibb.co/BKsP9S4y/IMG-7735.jpg"},
+  {id: 165, hub:"Akkiwi", game:"Chop a Tree and Grow an Egg", c:"Tất Cả", link:"https://trafficso1.com/7wQ4vA2", subLink:"https://gtraffic.io/9cD1WQA", img:"https://i.ibb.co/Pv1nBxK7/IMG-7777.jpg"},
+  {id: 166, hub:"Rift", game:"Build An Ai", c:"Tất Cả", link:"https://trafficso1.com/k9AQT4_", subLink:"https://gtraffic.io/XAQY179", img:"https://i.ibb.co/3YCG3MY4/IMG-7779.jpg"},
+  {id: 167, hub:"Flow", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/h8QJAzG", subLink:"https://gtraffic.io/aIQ1KA9", img:"https://raw.githubusercontent.com/PainPH10/Cc3m/refs/heads/main/IMG_7800.jpeg"},
 ];
 
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
 shuffle(SCRIPTS);
 
-const dotColors = ['#ffc533', '#ff5fa2', '#7c6cff', '#3ddc97', '#38bdf8', '#ff7a59'];
+const dotColors = ['#d4ff00', '#ff5a36', '#38bdf8', '#ffcc00', '#a78bfa', '#4ade80'];
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cat = 'Tất Cả';
+let sub = '', subOpen = false;
+const SUBS = [
+  { k: 'kaitun', label: 'Kaitun',      test: h => h.includes('kaitun') },
+  { k: 'bounty', label: 'Farm Bounty', test: h => h.includes('farm bounty') },
+  { k: 'nhattrai', label: 'Nhặt Trái',  test: h => h.normalize('NFC').includes('nhặt trái') }
+];
+function subMatch(s){
+  if (cat !== 'Blox Fruits' || !subOpen || !sub) return true;
+  const t = SUBS.find(x => x.k === sub);
+  return !t || t.test(s.hub.toLowerCase());
+}
 let currentPage = 1;
 const ITEMS_PER_PAGE = 20;
 const cats = ['Tất Cả', 'Blox Fruits', 'Attack On Titan Revolution', 'King Legacy', 'Fisch', 'Heavyweight Fishing', '99 Nights In The Forest', 'Throw Food For Animals'];
-
-/* Tab con của Blox Fruits */
-let subOpen = false, sub = null;
-const SUBS = [
-  { key: 'kaitun', label: 'Kaitun' },
-  { key: 'bounty', label: 'Farm Bounty' }
-];
 
 /* ============ Image loading ============ */
 function bindImg(img){
@@ -346,20 +1191,18 @@ const imgObserver = ('IntersectionObserver' in window)
 function primeFirstImages(count = 4){
   [...document.querySelectorAll('.thumb img[data-src]')].slice(0, count).forEach(img => {
     img.fetchPriority = 'high';
-    img.removeAttribute('loading');
     if (!img.src) bindImg(img);
     imgObserver.unobserve(img);
   });
 }
 
 /* ============ Render ============ */
-function render(){
-  if (cat !== 'Blox Fruits') { subOpen = false; sub = null; }
+const hasSub = s => s.subLink && s.subLink.trim() && s.subLink.trim() !== s.link.trim();
 
+function render(){
   const q = $('q').value.trim().toLowerCase();
   const filtered = SCRIPTS.filter(s =>
-    (cat === 'Tất Cả' || s.c === cat) &&
-    (!(cat === 'Blox Fruits' && sub) || s.hub.toLowerCase().includes(sub)) &&
+    (cat === 'Tất Cả' || s.c === cat) && subMatch(s) &&
     (!q || s.hub.toLowerCase().includes(q) || s.game.toLowerCase().includes(q))
   );
 
@@ -369,20 +1212,22 @@ function render(){
   const paginated = filtered.slice(start, start + ITEMS_PER_PAGE);
 
   $('tags').innerHTML = cats.map((c, i) => {
+    const on = c === cat ? 'on' : '';
     const dot = `<span class="dot" style="background:${dotColors[i % dotColors.length]}"></span>`;
     if (c === 'Blox Fruits') {
-      return `<div class="split ${cat === c ? 'on' : ''}">
-        <button type="button" onclick="pickBlox()">${dot}${esc(c)}</button>
-        <button type="button" class="arrow ${subOpen ? 'open' : ''}" onclick="toggleBlox()" aria-label="Mở danh mục con Blox Fruits" aria-expanded="${subOpen}">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
+      const open = subOpen && cat === c;
+      return `<div class="tab-group ${on}">
+        <button class="tab-main ${on}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>
+        <button class="tab-caret ${on}" onclick="toggleSub()" aria-label="Hiện tab con Kaitun và Farm Bounty" aria-expanded="${open}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>`;
     }
-    return `<button class="${c === cat ? 'on' : ''}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>`;
+    return `<button class="${on}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>`;
   }).join('');
 
-  $('subtabs').innerHTML = subOpen
-    ? SUBS.map(t => `<button type="button" class="${sub === t.key ? 'on' : ''}" onclick="pickSub('${t.key}')">${t.label}</button>`).join('')
+  const showSub = subOpen && cat === 'Blox Fruits';
+  $('subtags').classList.toggle('show', showSub);
+  $('subtags').innerHTML = showSub
+    ? SUBS.map(x => `<button class="${sub === x.k ? 'on' : ''}" onclick="pickSub('${x.k}')">${x.label}</button>`).join('')
     : '';
 
   $('resultInfo').textContent = filtered.length ? `${filtered.length} script` : '';
@@ -397,18 +1242,21 @@ function render(){
       <div class="body">
         <h3 class="hub">${esc(s.hub)}</h3>
         ${s.game ? `<span class="game">${esc(s.game)}</span>` : ''}
-        <div class="actions">
-          <a class="btn btn-main" href="${s.link}" target="_blank" rel="noopener">Link chính</a>
-          <a class="btn btn-sub" href="${s.subLink}" target="_blank" rel="noopener">Link phụ</a>
+        <div class="actions${hasSub(s) ? '' : ' single'}">
+          <button type="button" class="btn btn-main" onclick="openNotice(${s.id})">LINK CHÍNH</button>
+          ${hasSub(s) ? `<a class="btn btn-sub" href="${s.subLink}" target="_blank" rel="noopener">LINK PHỤ</a>` : ''}
         </div>
       </div>
     </article>`).join('')
-    : `<div class="empty"><strong>Không tìm thấy script nào</strong>Thử gõ tên game bằng tiếng Anh hoặc chọn danh mục khác.</div>`;
+    : `<div class="empty">
+        <div class="empty-icon">🔍</div>
+        <strong>Không tìm thấy script nào</strong>
+        <p>Thử gõ tên game bằng tiếng Anh hoặc chọn danh mục khác.</p>
+      </div>`;
 
   document.querySelectorAll('.thumb img[data-src]').forEach(img => imgObserver.observe(img));
   primeFirstImages(4);
 
-  /* Phân trang cửa sổ trượt */
   let pb = '';
   if (totalPages > 1) {
     const endP = Math.min(totalPages, currentPage + 4);
@@ -426,17 +1274,14 @@ function render(){
   $('pagination').innerHTML = pb;
 }
 
-function changeCat(c){ cat = c; currentPage = 1; render(); hideSuggestions(); }
-function changePage(p){ currentPage = p; render(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
-
-function pickBlox(){ cat = 'Blox Fruits'; sub = null; subOpen = false; currentPage = 1; render(); hideSuggestions(); }
-function toggleBlox(){
-  if (cat !== 'Blox Fruits') { cat = 'Blox Fruits'; subOpen = true; }
-  else subOpen = !subOpen;
-  if (!subOpen) sub = null;
+function changeCat(c){ cat = c; sub = ''; if (c !== 'Blox Fruits') subOpen = false; currentPage = 1; render(); hideSuggestions(); }
+function toggleSub(){
+  if (cat === 'Blox Fruits' && subOpen) { subOpen = false; sub = ''; }
+  else { cat = 'Blox Fruits'; subOpen = true; sub = ''; }
   currentPage = 1; render(); hideSuggestions();
 }
-function pickSub(k){ sub = (sub === k) ? null : k; currentPage = 1; render(); }
+function pickSub(k){ sub = (sub === k) ? '' : k; currentPage = 1; render(); }
+function changePage(p){ currentPage = p; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
 /* ============ Suggestions ============ */
 const inputEl = $('q');
@@ -457,7 +1302,7 @@ function showSuggestions(query){
   sugActiveIdx = -1;
 
   if (!sugItems.length) {
-    sugBox.innerHTML = `<div class="sug-empty">Không có gợi ý, thử từ khóa khác</div>`;
+    sugBox.innerHTML = `<div class="sug-empty">// Không có gợi ý</div>`;
   } else {
     sugBox.innerHTML = sugItems.map((it, i) => `<div class="sug-item" role="option" data-idx="${i}">${esc(it.label)}</div>`).join('');
     sugBox.querySelectorAll('.sug-item').forEach(el => el.addEventListener('click', () => pickSuggestion(Number(el.dataset.idx))));
@@ -509,6 +1354,22 @@ $('go').addEventListener('click', () => {
   currentPage = 1; render(); hideSuggestions();
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
+
+/* ============ Popup ============ */
+const modal = $('modal');
+function openNotice(id){
+  const s = SCRIPTS.find(x => x.id === id);
+  if (!s) return;
+  $('modalGo').href = s.link.trim();
+  $('modalMsg').textContent = hasSub(s)
+    ? 'Nếu link chính không được, đổi qua link phụ dùm mình nhé'
+    : 'Bấm "LẤY NGAY" để chuyển sang trang nhận script nhé';
+  modal.classList.add('show');
+  $('modalGo').focus();
+}
+function closeNotice(){ modal.classList.remove('show'); }
+modal.addEventListener('click', e => { if (e.target === modal) closeNotice(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNotice(); });
 
 render();
 </script>
