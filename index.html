@@ -186,174 +186,7 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
 .social a.yt svg{color:#ff2d3d}
 .social a.tt svg{color:var(--lime)}
 
-/* ============ CATEGORIES (ĐÃ SỬA RÕ RÀNG) ============ */
-.cats{
-  display:flex;flex-direction:column;gap:6px;
-  padding:0;
-}
-.cats > button{
-  display:flex;align-items:center;gap:8px;
-  padding:9px 12px;
-  border-radius:6px;
-  font-family:var(--display);
-  font-size:12.5px;font-weight:600;
-  color:var(--text);
-  background:var(--surface-2);
-  border:2px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  transition:all .12s;
-  text-align:left;
-  white-space:nowrap;
-}
-.cats > button:hover{
-  transform:translate(-1px,-1px);
-  box-shadow:3px 3px 0 var(--border);
-  background:var(--surface-3);
-}
-.cats > button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
-.cats > button.on{
-  background:var(--lime);
-  color:var(--border);
-  font-weight:800;
-}
-.cats .dot{
-  width:7px;height:7px;border-radius:50%;
-  flex:0 0 auto;
-  border:1px solid var(--border);
-}
-.cats button.on .dot{background:var(--border) !important}
-
-/* Tab Blox Fruits gộp chung 1 khung */
-.cats .tab-group{
-  display:flex;
-  align-items:stretch;
-  width:100%;
-  background:var(--surface-2);
-  border:2px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  border-radius:6px;
-  overflow:hidden;
-  transition:all .12s;
-}
-.cats .tab-group:hover{
-  transform:translate(-1px,-1px);
-  box-shadow:3px 3px 0 var(--border);
-}
-.cats .tab-group:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
-.cats .tab-group.on{
-  background:var(--lime);
-  color:var(--border);
-  font-weight:800;
-}
-.cats .tab-group .tab-main{
-  flex:1;min-width:0;
-  display:flex;align-items:center;gap:8px;
-  border:0;box-shadow:none;background:transparent;
-  border-radius:0;
-  padding:9px 6px 9px 12px;
-  font-family:var(--display);
-  font-size:12.5px;font-weight:600;
-  color:inherit;
-  text-align:left;
-}
-.cats .tab-group.on .tab-main{font-weight:800}
-.cats .tab-group .tab-main:hover{
-  transform:none;box-shadow:none;background:rgba(255,255,255,.06);
-}
-.cats .tab-group.on .tab-main:hover{background:rgba(0,0,0,.06)}
-.cats .tab-group .tab-caret{
-  flex:0 0 auto;
-  display:grid;place-items:center;
-  padding:0 10px;
-  border:0;box-shadow:none;background:transparent;
-  border-radius:0;
-  border-left:2px solid var(--border);
-  color:inherit;
-}
-.cats .tab-group .tab-caret:hover{
-  transform:none;box-shadow:none;background:rgba(255,255,255,.08);
-}
-.cats .tab-group.on .tab-caret:hover{background:rgba(0,0,0,.08)}
-.tab-caret svg{transition:transform .25s;display:block}
-.tab-caret[aria-expanded="true"] svg{transform:rotate(180deg)}
-
-/* Subcats */
-.subcats{
-  display:none;
-  flex-wrap:wrap;gap:6px;
-  padding:0 0 0 4px;
-}
-.subcats.show{display:flex;animation:fadeDown .2s ease-out}
-.subcats button{
-  padding:7px 11px;
-  border-radius:5px;
-  font-family:var(--display);
-  font-size:11px;font-weight:700;
-  color:var(--text);
-  background:var(--surface-2);
-  border:2px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  transition:all .12s;
-  white-space:nowrap;
-}
-.subcats button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--border);background:var(--surface-3)}
-.subcats button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
-.subcats button.on{
-  background:var(--coral);color:#fff;
-}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-
-/* Mobile: 2 cột rõ ràng, không kéo ngang */
-@media (max-width:900px){
-  .cats{
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap:8px;
-  }
-  .cats > button,
-  .cats .tab-group{
-    width:100%;
-    min-height:46px;
-  }
-  .cats > button{
-    justify-content:center;
-    text-align:center;
-    white-space:normal;
-    line-height:1.25;
-    padding:8px 8px;
-    font-size:11.5px;
-    gap:6px;
-  }
-  .cats .tab-group .tab-main{
-    justify-content:center;
-    text-align:center;
-    white-space:normal;
-    line-height:1.25;
-    padding:8px 4px 8px 8px;
-    font-size:11.5px;
-    gap:6px;
-  }
-  .cats .tab-group .tab-caret{
-    padding:0 8px;
-  }
-  .subcats{
-    padding:0;margin:0;
-    overflow:visible;
-  }
-  .subcats.show{
-    display:grid;
-    grid-template-columns:repeat(3, minmax(0, 1fr));
-    gap:6px;
-  }
-  .subcats button{
-    width:100%;min-width:0;
-    text-align:center;white-space:normal;
-    padding:7px 4px;
-    font-size:10.5px;
-  }
-}
-
-/* Support */
+/* Support button */
 .support{
   display:flex;gap:10px;align-items:center;
   background:var(--surface-2);
@@ -363,20 +196,31 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
   border-radius:8px;
   transition:transform .12s,box-shadow .12s;
   margin-top:auto;
+  width:100%;
+  text-align:left;
+  cursor:pointer;
 }
 .support:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.support:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
 .support img{
-  width:42px;height:42px;
+  width:48px;height:48px;
   border-radius:6px;
   border:2px solid var(--border);
   object-fit:cover;
   flex-shrink:0;
   background:#fff;
 }
-.support span{
-  font-size:10.5px;font-weight:700;
+.support-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.support span.title{
+  font-size:11px;font-weight:800;
   color:var(--coral);
-  line-height:1.35;
+  line-height:1.3;
+}
+.support span.sub{
+  font-family:var(--mono);
+  font-size:9px;font-weight:500;
+  color:var(--text-3);
+  text-transform:uppercase;letter-spacing:.04em;
 }
 
 /* ============ MAIN ============ */
@@ -482,6 +326,168 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
   padding:16px;text-align:center;
   font-family:var(--mono);font-size:11.5px;
   color:var(--text-3);
+}
+
+/* ============ CATEGORIES (DƯỚI SEARCH) ============ */
+.cats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));
+  gap:8px;
+  padding:0;
+}
+.cats > button{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:9px 12px;
+  min-height:44px;
+  border-radius:6px;
+  font-family:var(--display);
+  font-size:12.5px;font-weight:600;
+  color:var(--text);
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:all .12s;
+  text-align:center;
+  white-space:nowrap;
+}
+.cats > button:hover{
+  transform:translate(-1px,-1px);
+  box-shadow:3px 3px 0 var(--border);
+  background:var(--surface-3);
+}
+.cats > button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.cats > button.on{
+  background:var(--lime);
+  color:var(--border);
+  font-weight:800;
+}
+.cats .dot{
+  width:7px;height:7px;border-radius:50%;
+  flex:0 0 auto;
+  border:1px solid var(--border);
+}
+.cats button.on .dot{background:var(--border) !important}
+
+/* Blox Fruits tab-group */
+.cats .tab-group{
+  display:flex;
+  align-items:stretch;
+  width:100%;
+  min-height:44px;
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  border-radius:6px;
+  overflow:hidden;
+  transition:all .12s;
+}
+.cats .tab-group:hover{
+  transform:translate(-1px,-1px);
+  box-shadow:3px 3px 0 var(--border);
+}
+.cats .tab-group:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.cats .tab-group.on{
+  background:var(--lime);
+  color:var(--border);
+  font-weight:800;
+}
+.cats .tab-group .tab-main{
+  flex:1;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:0;box-shadow:none;background:transparent;
+  border-radius:0;
+  padding:9px 6px 9px 10px;
+  font-family:var(--display);
+  font-size:12.5px;font-weight:600;
+  color:inherit;
+  text-align:center;
+  white-space:nowrap;
+}
+.cats .tab-group.on .tab-main{font-weight:800}
+.cats .tab-group .tab-main:hover{
+  transform:none;box-shadow:none;background:rgba(255,255,255,.06);
+}
+.cats .tab-group.on .tab-main:hover{background:rgba(0,0,0,.06)}
+.cats .tab-group .tab-caret{
+  flex:0 0 auto;
+  display:grid;place-items:center;
+  padding:0 10px;
+  border:0;box-shadow:none;background:transparent;
+  border-radius:0;
+  border-left:2px solid var(--border);
+  color:inherit;
+}
+.cats .tab-group .tab-caret:hover{
+  transform:none;box-shadow:none;background:rgba(255,255,255,.08);
+}
+.cats .tab-group.on .tab-caret:hover{background:rgba(0,0,0,.08)}
+.tab-caret svg{transition:transform .25s;display:block}
+.tab-caret[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* Subcats */
+.subcats{
+  display:none;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+  padding:0;
+}
+.subcats.show{display:grid;animation:fadeDown .2s ease-out}
+.subcats button{
+  width:100%;
+  padding:8px 10px;
+  border-radius:5px;
+  font-family:var(--display);
+  font-size:11.5px;font-weight:700;
+  color:var(--text);
+  background:var(--surface-2);
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  transition:all .12s;
+  white-space:nowrap;
+  text-align:center;
+}
+.subcats button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--border);background:var(--surface-3)}
+.subcats button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
+.subcats button.on{
+  background:var(--coral);color:#fff;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* Mobile tabs: 2 cột, rõ ràng */
+@media (max-width:900px){
+  .cats{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:8px;
+  }
+  .cats > button,
+  .cats .tab-group{
+    min-height:46px;
+  }
+  .cats > button{
+    white-space:normal;
+    line-height:1.25;
+    padding:8px 8px;
+    font-size:11.5px;
+    gap:6px;
+  }
+  .cats .tab-group .tab-main{
+    white-space:normal;
+    line-height:1.25;
+    padding:8px 4px 8px 8px;
+    font-size:11.5px;
+    gap:6px;
+  }
+  .cats .tab-group .tab-caret{
+    padding:0 8px;
+  }
+  .subcats{
+    gap:6px;
+  }
+  .subcats button{
+    white-space:normal;
+    padding:7px 4px;
+    font-size:10.5px;
+  }
 }
 
 /* Result info */
@@ -822,6 +828,40 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
   color:var(--text);
 }
 
+/* QR Modal */
+.qr-box{
+  max-width:340px;
+  padding:22px 20px 20px;
+}
+.qr-head{
+  font-family:var(--display);
+  font-size:16px;font-weight:800;
+  color:var(--lime);
+  margin:0 0 14px;
+  letter-spacing:-.01em;
+}
+.qr-img-wrap{
+  background:#fff;
+  border:2px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  border-radius:8px;
+  padding:10px;
+  margin:0 auto;
+}
+.qr-img-wrap img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  border-radius:4px;
+}
+.qr-note{
+  margin:14px 0 0 !important;
+  font-size:12.5px !important;
+  font-weight:600 !important;
+  color:var(--text-2) !important;
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -868,13 +908,13 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
       </a>
     </div>
 
-    <nav class="cats" id="tags" aria-label="Danh mục script"></nav>
-    <div class="subcats" id="subtags"></div>
-
-    <a class="support" href="#" onclick="return false" aria-label="Ủng hộ ad">
-      <img src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FWNy4m01H%2FIMG-5965.jpg&w=200&h=200&fit=cover&output=webp&q=80" alt="Ủng hộ ad" decoding="async" loading="lazy">
-      <span>Ai Kh Bt Vượt IB 2K 1 Link</span>
-    </a>
+    <button class="support" type="button" onclick="openQR()" aria-label="Ủng hộ ad - xem QR">
+      <img src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FWNy4m01H%2FIMG-5965.jpg&w=200&h=200&fit=cover&output=webp&q=80" alt="QR ủng hộ ad" decoding="async" loading="lazy">
+      <span class="support-text">
+        <span class="title">Ai Kh Bt Vượt IB 2K 1 Link</span>
+        <span class="sub">Bấm để xem QR</span>
+      </span>
+    </button>
   </aside>
 
   <!-- ============ MAIN ============ -->
@@ -896,6 +936,10 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
       <div class="suggestions" id="suggestions" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
     </div>
 
+    <!-- TABS ĐÃ DỜI XUỐNG DƯỚI SEARCH -->
+    <nav class="cats" id="tags" aria-label="Danh mục script"></nav>
+    <div class="subcats" id="subtags"></div>
+
     <p class="result-info" id="resultInfo"></p>
     <div class="list" id="list"></div>
     <div class="pagination" id="pagination"></div>
@@ -903,13 +947,28 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
 
 </div>
 
-<!-- ============ MODAL ============ -->
+<!-- ============ MODAL LINK ============ -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalMsg">
   <div class="modal-box">
     <button class="modal-x" type="button" onclick="closeNotice()" aria-label="Đóng">&times;</button>
     <div class="modal-icon">!</div>
     <p id="modalMsg">Nếu link chính không được, đổi qua link phụ dùm mình nhé</p>
     <a id="modalGo" class="btn btn-main" href="#" target="_blank" rel="noopener" onclick="closeNotice()">LẤY NGAY</a>
+  </div>
+</div>
+
+<!-- ============ MODAL QR ============ -->
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="modal-box qr-box">
+    <button class="modal-x" type="button" onclick="closeQR()" aria-label="Đóng">&times;</button>
+    <div class="qr-head" id="qrTitle">Ai Kh Bt Vượt IB • 2K 1 Link</div>
+    <div class="qr-img-wrap">
+      <img id="qrImg"
+           src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FWNy4m01H%2FIMG-5965.jpg&w=600&output=webp&q=90"
+           alt="QR ủng hộ ad"
+           onerror="this.onerror=null;this.src='https://i.ibb.co/WNy4m01H/IMG-5965.jpg'">
+    </div>
+    <p class="qr-note">Quét mã QR để ủng hộ ad nhé</p>
   </div>
 </div>
 
@@ -1355,7 +1414,7 @@ $('go').addEventListener('click', () => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
 
-/* ============ Popup ============ */
+/* ============ Popup Link ============ */
 const modal = $('modal');
 function openNotice(id){
   const s = SCRIPTS.find(x => x.id === id);
@@ -1369,7 +1428,20 @@ function openNotice(id){
 }
 function closeNotice(){ modal.classList.remove('show'); }
 modal.addEventListener('click', e => { if (e.target === modal) closeNotice(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNotice(); });
+
+/* ============ Popup QR ============ */
+const qrModal = $('qrModal');
+function openQR(){
+  qrModal.classList.add('show');
+}
+function closeQR(){
+  qrModal.classList.remove('show');
+}
+qrModal.addEventListener('click', e => { if (e.target === qrModal) closeQR(); });
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeNotice(); closeQR(); }
+});
 
 render();
 </script>
