@@ -368,66 +368,10 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
 }
 .cats button.on .dot{background:var(--border) !important}
 
-/* Blox Fruits tab-group */
-.cats .tab-group{
-  display:flex;
-  align-items:stretch;
-  width:100%;
-  min-height:44px;
-  background:var(--surface-2);
-  border:2px solid var(--border);
-  box-shadow:var(--shadow-sm);
-  border-radius:6px;
-  overflow:hidden;
-  transition:all .12s;
-}
-.cats .tab-group:hover{
-  transform:translate(-1px,-1px);
-  box-shadow:3px 3px 0 var(--border);
-}
-.cats .tab-group:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--border)}
-.cats .tab-group.on{
-  background:var(--lime);
-  color:var(--border);
-  font-weight:800;
-}
-.cats .tab-group .tab-main{
-  flex:1;min-width:0;
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  border:0;box-shadow:none;background:transparent;
-  border-radius:0;
-  padding:9px 6px 9px 10px;
-  font-family:var(--display);
-  font-size:12.5px;font-weight:600;
-  color:inherit;
-  text-align:center;
-  white-space:nowrap;
-}
-.cats .tab-group.on .tab-main{font-weight:800}
-.cats .tab-group .tab-main:hover{
-  transform:none;box-shadow:none;background:rgba(255,255,255,.06);
-}
-.cats .tab-group.on .tab-main:hover{background:rgba(0,0,0,.06)}
-.cats .tab-group .tab-caret{
-  flex:0 0 auto;
-  display:grid;place-items:center;
-  padding:0 10px;
-  border:0;box-shadow:none;background:transparent;
-  border-radius:0;
-  border-left:2px solid var(--border);
-  color:inherit;
-}
-.cats .tab-group .tab-caret:hover{
-  transform:none;box-shadow:none;background:rgba(255,255,255,.08);
-}
-.cats .tab-group.on .tab-caret:hover{background:rgba(0,0,0,.08)}
-.tab-caret svg{transition:transform .25s;display:block}
-.tab-caret[aria-expanded="true"] svg{transform:rotate(180deg)}
-
 /* Subcats */
 .subcats{
   display:none;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
+  grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));
   gap:8px;
   padding:0;
 }
@@ -453,34 +397,22 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
 }
 @keyframes fadeDown{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
-/* Mobile tabs: 2 cột, rõ ràng */
+/* Mobile tabs: 2 cột */
 @media (max-width:900px){
   .cats{
     grid-template-columns:repeat(2, minmax(0, 1fr));
     gap:8px;
   }
-  .cats > button,
-  .cats .tab-group{
-    min-height:46px;
-  }
   .cats > button{
+    min-height:46px;
     white-space:normal;
     line-height:1.25;
     padding:8px 8px;
     font-size:11.5px;
     gap:6px;
   }
-  .cats .tab-group .tab-main{
-    white-space:normal;
-    line-height:1.25;
-    padding:8px 4px 8px 8px;
-    font-size:11.5px;
-    gap:6px;
-  }
-  .cats .tab-group .tab-caret{
-    padding:0 8px;
-  }
   .subcats{
+    grid-template-columns:repeat(auto-fit, minmax(100px, 1fr));
     gap:6px;
   }
   .subcats button{
@@ -936,7 +868,7 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
       <div class="suggestions" id="suggestions" role="listbox" aria-label="Gợi ý tìm kiếm"></div>
     </div>
 
-    <!-- TABS ĐÃ DỜI XUỐNG DƯỚI SEARCH -->
+    <!-- TABS DƯỚI SEARCH -->
     <nav class="cats" id="tags" aria-label="Danh mục script"></nav>
     <div class="subcats" id="subtags"></div>
 
@@ -961,7 +893,7 @@ button{font-family:inherit;border:0;cursor:pointer;background:none;color:inherit
 <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
   <div class="modal-box qr-box">
     <button class="modal-x" type="button" onclick="closeQR()" aria-label="Đóng">&times;</button>
-    <div class="qr-head" id="qrTitle">Ai Kh Bt Vượt IB • 2K 1 Link</div>
+    <div class="qr-head" id="qrTitle">Ai Kh Bt Vượt IB • 2K 1 Link | Khi Bank Chụp Bill Gửi Tik Chính Ad Nếu Kh Rep 2 Tiếng Sau Nhắn Lại</div>
     <div class="qr-img-wrap">
       <img id="qrImg"
            src="https://wsrv.nl/?url=https%3A%2F%2Fi.ibb.co%2FWNy4m01H%2FIMG-5965.jpg&w=600&output=webp&q=90"
@@ -1044,7 +976,7 @@ const SCRIPTS = [
   {id: 4, hub:"Fishy Hub", game:"Realistic Ragdoll MMA", c:"Tất Cả", link:"https://trafficso1.com/R9vQj12", subLink:"https://gtraffic.io/oAaVZQ8", img:"https://i.ibb.co/WvdY87Hm/IMG-6627.jpg"},
   {id: 5, hub:"Sell Lemons", game:"", c:"Tất Cả", link:"https://trafficso1.com/Q8v2CL9", subLink:"https://gtraffic.io/QoX8bAx", img:"https://i.ibb.co/23gMZnfC/IMG-5049.jpg"},
   {id: 6, hub:"Furmix Hub", game:"Bike For Egg", c:"Tất Cả", link:"https://trafficso1.com/792QvJE", subLink:"https://gtraffic.io/CfAQoE8", img:"https://i.ibb.co/wN6hS8hn/8-D6-ED3-EA-E99-B-405-F-BFC9-0-EC1-EF5-AA4-D2.jpg"},
-  {id: 7, hub:"Dynex Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/LLvQQ29", subLink:"https://gtraffic.io/io8JQXA", img:"https://i.ibb.co/0yJtJGs4/IMG-7514.jpg"},
+  {id: 7, hub:"Dynex Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/LLvQQ29", subLink:"https://gtraffic.io/io8JQXA", img:"https://i.ibb.co/jkHXLtCb/IMG-8264.jpg"},
   {id: 8, hub:"MorthUp", game:"", c:"Tất Cả", link:"https://trafficso1.com/f9bQAv2", subLink:"https://gtraffic.io/QolAl98", img:"https://i.ibb.co/BVyhFWQK/IMG-4735.jpg"},
   {id: 9, hub:"Pn Hub", game:"My Dino Life", c:"Tất Cả", link:"https://trafficso1.com/c9v2j6Q", subLink:"https://gtraffic.io/8oQnpAO", img:"https://i.ibb.co/tMYG0Xf7/IMG-5818.jpg"},
   {id: 10, hub:"Atlas Hub", game:"Jurassic Blocky", c:"Tất Cả", link:"https://trafficso1.com/09AANHQ", subLink:"https://gtraffic.io/faAhQHA", img:"https://i.ibb.co/Vc7cR1Wq/IMG-7855.jpg"},
@@ -1100,11 +1032,11 @@ const SCRIPTS = [
   {id: 60, hub:"RBXZ", game:"Bike Universe", c:"Tất Cả", link:"https://trafficso1.com/99QvrKw", subLink:"https://gtraffic.io/QTe8WAz", img:"https://i.ibb.co/XrcH2LmV/IMG-5405.jpg"},
   {id: 61, hub:"Corvus", game:"Blue Lock Farm", c:"Tất Cả", link:"https://trafficso1.com/t959vQ-", subLink:"https://gtraffic.io/lz8pAQY", img:"https://i.ibb.co/6J4q2vWg/IMG-5268.jpg"},
   {id: 62, hub:"ddariuspr", game:"Dont Splash", c:"Tất Cả", link:"https://trafficso1.com/JvA9AQx", subLink:"https://gtraffic.io/8cz9AaQ", img:"https://i.ibb.co/FbRzJVyW/IMG-5306.jpg"},
-  {id: 63, hub:"Mystrix", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/IvQC9A9", subLink:"https://gtraffic.io/gA8QzKP", img:"https://i.ibb.co/KjwWTLKr/IMG-5347.jpg"},
-  {id: 64, hub:"Mystrix", game:"Bike For Egg", c:"Tất Cả", link:"https://trafficso1.com/Q7AvgY9", subLink:"https://gtraffic.io/QQAzi98", img:"https://i.ibb.co/HT34cDfz/IMG-5355.jpg"},
+  {id: 63, hub:"Mystrix Hub", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/IvQC9A9", subLink:"https://gtraffic.io/gA8QzKP", img:"https://i.ibb.co/KjwWTLKr/IMG-5347.jpg"},
+  {id: 64, hub:"Mystrix Hub", game:"Bike For Egg", c:"Tất Cả", link:"https://trafficso1.com/Q7AvgY9", subLink:"https://gtraffic.io/QQAzi98", img:"https://i.ibb.co/HT34cDfz/IMG-5355.jpg"},
   {id: 65, hub:"Vyn Hub", game:"Road To Area 51", c:"Tất Cả", link:"https://trafficso1.com/ALQB_oN", subLink:"https://gtraffic.io/BA5_lBQ", img:"https://i.ibb.co/3JtLRvm/IMG-7827.jpg"},
   {id: 66, hub:"UB Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vJQA9y_", subLink:"https://gtraffic.io/AmAQzT8", img:"https://i.ibb.co/fd68gw4Z/IMG-5394.jpg"},
-  {id: 67, hub:"Mystrix", game:"Bike Universe", c:"Tất Cả", link:"https://trafficso1.com/B2zQSv9", subLink:"https://gtraffic.io/QVojA8z", img:"https://i.ibb.co/jZ8FtnZ4/IMG-5406.jpg"},
+  {id: 67, hub:"Mystrix Hub", game:"Bike Universe", c:"Tất Cả", link:"https://trafficso1.com/B2zQSv9", subLink:"https://gtraffic.io/QVojA8z", img:"https://i.ibb.co/jZ8FtnZ4/IMG-5406.jpg"},
   {id: 68, hub:"Sottoro", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/v99j_BQ", subLink:"https://gtraffic.io/zqioQ8A", img:"https://i.ibb.co/M5B82P4N/IMG-5433.jpg"},
   {id: 69, hub:"Barrage", game:"Ride Storm", c:"Tất Cả", link:"https://trafficso1.com/Qv9EBqy", subLink:"https://gtraffic.io/8zQsxAv", img:"https://i.ibb.co/G4Hw0pWF/IMG-5444.jpg"},
   {id: 70, hub:"RobScript", game:"Fake An Egg", c:"Tất Cả", link:"https://trafficso1.com/kPKv9QB", subLink:"https://gtraffic.io/AQzv8M5", img:"https://i.ibb.co/pjq2vhYd/IMG-5468.jpg"},
@@ -1113,7 +1045,7 @@ const SCRIPTS = [
   {id: 73, hub:"Zynex Hub", game:"Fish It", c:"Tất Cả", link:"https://trafficso1.com/QEz9evQ", subLink:"https://gtraffic.io/_4XQ08A", img:"https://i.ibb.co/BVjbV2f0/IMG-5526.jpg"},
   {id: 74, hub:"Helio Hub", game:"Storage Hunters Open World", c:"Tất Cả", link:"https://trafficso1.com/9QEgvQ9", subLink:"https://gtraffic.io/AQQ8_r3", img:"https://i.ibb.co/HTDTKvpb/IMG-5596.jpg"},
   {id: 75, hub:"Axon Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/9yv2QQ5", subLink:"https://gtraffic.io/_aAQ8-5", img:"https://i.ibb.co/RTKZCvQ1/IMG-5622.jpg"},
-  {id: 76, hub:"MoonDiety", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vQPvvw9", subLink:"https://gtraffic.io/8vAQ_7c", img:"https://i.ibb.co/G4FxN5FR/IMG-7495.jpg"},
+  {id: 76, hub:"MoonDiety", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vQPvvw9", subLink:"https://gtraffic.io/8vAQ_7c", img:"https://i.ibb.co/gMKZsFcv/IMG-8375.jpg"},
   {id: 77, hub:"Solo Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/vu9PPpQ", subLink:"https://gtraffic.io/AoQO_A8", img:"https://i.ibb.co/vxnpD4vK/IMG-5645.jpg"},
   {id: 78, hub:"Rs Hub", game:"RoWorld", c:"Tất Cả", link:"https://trafficso1.com/QVkvY9P", subLink:"https://gtraffic.io/DAQ98_X", img:"https://i.ibb.co/nqHLhxXh/IMG-5683.jpg"},
   {id: 79, hub:"Multi Hub", game:"Bug Evolution", c:"Tất Cả", link:"https://trafficso1.com/Q9vaQPf", subLink:"https://gtraffic.io/_2Q8AaF", img:"https://i.ibb.co/Swp8gkT4/IMG-6331.jpg"},
@@ -1130,7 +1062,7 @@ const SCRIPTS = [
   {id: 90, hub:"Adonis Hub", game:"Throw A Seed", c:"Tất Cả", link:"https://trafficso1.com/v9QPNvs", subLink:"https://gtraffic.io/8Ljg_QA", img:"https://i.ibb.co/1tZd1Bwf/IMG-6045.jpg"},
   {id: 91, hub:"RBXZ", game:"Driving Empire", c:"Tất Cả", link:"https://trafficso1.com/9NzQJvV", subLink:"https://gtraffic.io/_8eiA5Q", img:"https://i.ibb.co/xKcFFMMr/IMG-6314.jpg"},
   {id: 92, hub:"Spectrum", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/QN9DvNr", subLink:"https://gtraffic.io/_AAGQ8m", img:"https://i.ibb.co/fYwhGFht/IMG-6114.jpg"},
-  {id: 93, hub:"Dynex Hub Kaitun Godhuman", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/Qv7N_i9", subLink:"https://gtraffic.io/Q_8NoAS", img:"https://i.ibb.co/9kLvYk3L/IMG-7544.jpg"},
+  {id: 93, hub:"Dynex Hub Kaitun Godhuman", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/Qv7N_i9", subLink:"https://gtraffic.io/Q_8NoAS", img:"https://i.ibb.co/Wv9ZPB4p/IMG-8294.jpg"},
   {id: 94, hub:"Core. Xyz", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/N19vJQ3", subLink:"https://gtraffic.io/rW_CQA8", img:"https://i.ibb.co/Z60HNPFT/IMG-6150.jpg"},
   {id: 95, hub:"MoonDiety", game:"Throw Food For Animals", c:"Throw Food For Animals", link:"https://trafficso1.com/0MU9Qyv", subLink:"https://gtraffic.io/t_8gQsA", img:"https://i.ibb.co/Gf6j1y4p/IMG-6156.jpg"},
   {id: 96, hub:"Lumin Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/pvMIQr9", subLink:"https://gtraffic.io/_wAL89Q", img:"https://i.ibb.co/HfkP3R9W/IMG-6169.jpg"},
@@ -1139,10 +1071,10 @@ const SCRIPTS = [
   {id: 99, hub:"RBXZ", game:"FERAL Animal Survival", c:"Tất Cả", link:"https://trafficso1.com/vQM_XI9", subLink:"https://gtraffic.io/8-kQA1G", img:"https://i.ibb.co/3ytYLGxQ/IMG-6732.jpg"},
   {id: 100, hub:"Void Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/M9vcQ9H", subLink:"https://gtraffic.io/A-3IT8Q", img:"https://i.ibb.co/mC1Lxr2G/IMG-6742.jpg"},
   {id: 101, hub:"Kuzan Hub", game:"Paper To Plane", c:"Tất Cả", link:"https://trafficso1.com/Z598MvQ", subLink:"https://gtraffic.io/55Qa-A8", img:"https://i.ibb.co/0R7FHMmT/IMG-6292.jpg"},
-  {id: 102, hub:"Mystrix", game:"Driving Empire", c:"Tất Cả", link:"https://trafficso1.com/Hv9LQb-", subLink:"https://gtraffic.io/8JAJ-8Q", img:"https://i.ibb.co/N26N6tLC/IMG-7937.jpg"},
+  {id: 102, hub:"Mystrix Hub", game:"Driving Empire", c:"Tất Cả", link:"https://trafficso1.com/Hv9LQb-", subLink:"https://gtraffic.io/8JAJ-8Q", img:"https://i.ibb.co/N26N6tLC/IMG-7937.jpg"},
   {id: 103, hub:"Multi Hub", game:"Ant Evolution", c:"Tất Cả", link:"https://trafficso1.com/9NdvLwQ", subLink:"https://gtraffic.io/AXAQ8-h", img:"https://i.ibb.co/DPgbgh55/IMG-6330.jpg"},
   {id: 104, hub:"One Hub", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/QTpz9Lv", subLink:"https://gtraffic.io/8-AeQDC", img:"https://i.ibb.co/PGmgQD84/IMG-6352.jpg"},
-  {id: 105, hub:"Mystrix", game:"Ragdoll Soccer", c:"Tất Cả", link:"https://trafficso1.com/vQV9XLk", subLink:"https://gtraffic.io/A-QiQE8", img:"https://i.ibb.co/wZc8RgF3/IMG-6382.jpg"},
+  {id: 105, hub:"Mystrix Hub", game:"Ragdoll Soccer", c:"Tất Cả", link:"https://trafficso1.com/vQV9XLk", subLink:"https://gtraffic.io/A-QiQE8", img:"https://i.ibb.co/wZc8RgF3/IMG-6382.jpg"},
   {id: 106, hub:"Kryzen Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/bZQvL9L", subLink:"https://gtraffic.io/8H-ApQn", img:"https://i.ibb.co/HL9mbFXR/IMG-6361.jpg"},
   {id: 107, hub:"Cryonix Hub", game:"Attack On Titan Revolution", c:"Attack On Titan Revolution", link:"https://trafficso1.com/QSvr9eL", subLink:"https://gtraffic.io/JmnQ8-A", img:"https://i.ibb.co/TqnCj1c7/IMG-5899.jpg"},
   {id: 108, hub:"Axon Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/QhHLrv9", subLink:"https://gtraffic.io/189-QMA", img:"https://i.ibb.co/VWJCyQMc/IMG-6422.jpg"},
@@ -1167,7 +1099,7 @@ const SCRIPTS = [
   {id: 127, hub:"Skidhub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QsMH9Gv", subLink:"https://gtraffic.io/l901AVQ", img:"https://i.ibb.co/GvYWzprz/IMG-6910.jpg"},
   {id: 128, hub:"Adonis Hub", game:"Snipe For Animals", c:"Tất Cả", link:"https://trafficso1.com/Qv9Q9yF", subLink:"https://gtraffic.io/A3Q09Au", img:"https://i.ibb.co/LhB3jtBC/IMG-7541.jpg"},
   {id: 129, hub:"Iridium", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/vFQ9ZrK", subLink:"https://gtraffic.io/409Q6TA", img:"https://i.ibb.co/PsMF1MWw/IMG-6943.jpg"},
-  {id: 130, hub:"Teddy Hub", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/9vpdFkQ", subLink:"https://gtraffic.io/A89gEQ0", img:"https://i.ibb.co/pjNpB4DS/IMG-6981.jpg"},
+  {id: 130, hub:"Teddy Hub Menu", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/9vpdFkQ", subLink:"https://gtraffic.io/A89gEQ0", img:"https://i.ibb.co/pjNpB4DS/IMG-6981.jpg"},
   {id: 131, hub:"RJR Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QJz9Fev", subLink:"https://gtraffic.io/9A0QZAf", img:"https://i.ibb.co/99vsRJTZ/IMG-7010.jpg"},
   {id: 132, hub:"Iridium", game:"King Legacy", c:"King Legacy", link:"https://trafficso1.com/QnZv9FL", subLink:"https://gtraffic.io/pC0A29Q", img:"https://i.ibb.co/fGMXj2vF/IMG-7015.jpg"},
   {id: 133, hub:"Cinder Hub", game:"One Block Horrors But Gun", c:"Tất Cả", link:"https://trafficso1.com/9wTiQFv", subLink:"https://gtraffic.io/F0-QsA9", img:"https://i.ibb.co/d1VkfsD/IMG-7037.jpg"},
@@ -1175,7 +1107,7 @@ const SCRIPTS = [
   {id: 135, hub:"Axonic", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/BQE9EFv", subLink:"https://gtraffic.io/90LUAHQ", img:"https://raw.githubusercontent.com/PainPH10/1/refs/heads/main/IMG_7098.jpeg"},
   {id: 136, hub:"Ks Hub", game:"99 Nights in the Forest", c:"99 Nights In The Forest", link:"https://trafficso1.com/07F9Qfv", subLink:"https://gtraffic.io/9PI0sAQ", img:"https://i.ibb.co/mVNC6qN3/IMG-7105.jpg"},
   {id: 137, hub:"Reefhub", game:"Throw An Egg Into Space", c:"Tất Cả", link:"https://trafficso1.com/9iNFQ0v", subLink:"https://gtraffic.io/Qn9k0RA", img:"https://i.ibb.co/xKJVbJ6s/IMG-7119.jpg"},
-  {id: 138, hub:"Mystrix", game:"Grow Wings", c:"Tất Cả", link:"https://trafficso1.com/vQjnsE9", subLink:"https://gtraffic.io/QATB0e9", img:"https://i.ibb.co/SwCV0tbq/IMG-7174.jpg"},
+  {id: 138, hub:"Mystrix Hub", game:"Grow Wings", c:"Tất Cả", link:"https://trafficso1.com/vQjnsE9", subLink:"https://gtraffic.io/QATB0e9", img:"https://i.ibb.co/SwCV0tbq/IMG-7174.jpg"},
   {id: 139, hub:"NSG", game:"PRIMAL Evolved", c:"Tất Cả", link:"https://trafficso1.com/ZEEv79Q", subLink:"https://gtraffic.io/Q0jV9A5", img:"https://i.ibb.co/ywCvRjh/IMG-7192.jpg"},
   {id: 140, hub:"Realkid Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/9vQm8qE", subLink:"https://gtraffic.io/sQ9Az0X", img:"https://i.ibb.co/Rpd51Gjc/IMG-7202.jpg"},
   {id: 141, hub:"Serennity Hub", game:"Fishing Master", c:"Tất Cả", link:"https://trafficso1.com/vQ9EM32", subLink:"https://gtraffic.io/39Zl0QA", img:"https://i.ibb.co/0ygFspWT/IMG-7239.jpg"},
@@ -1184,7 +1116,7 @@ const SCRIPTS = [
   {id: 144, hub:"RJR Nhặt Trái", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/D9DDjQv", subLink:"https://gtraffic.io/f0QU_A9", img:"https://i.ibb.co/JFdphmMm/IMG-7322.jpg"},
   {id: 145, hub:"Solix Hub", game:"Anime Pixel Legends", c:"Tất Cả", link:"https://trafficso1.com/9DvZQD8", subLink:"https://gtraffic.io/Q0AFU9i", img:"https://i.ibb.co/yB6n0vQN/IMG-7350.jpg"},
   {id: 146, hub:"Project Nyx", game:"Block Pvp", c:"Tất Cả", link:"https://trafficso1.com/QiD99vI", subLink:"https://gtraffic.io/QkA9KZ0", img:"https://i.ibb.co/XrhTdZVz/IMG-7365.jpg"},
-  {id: 147, hub:"RJR Menu Farm", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QD0v09p", subLink:"https://gtraffic.io/mQ9y0AA", img:"https://i.ibb.co/gLhnB5TH/IMG-7397.jpg"},
+  {id: 147, hub:"RJR Menu", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QD0v09p", subLink:"https://gtraffic.io/mQ9y0AA", img:"https://i.ibb.co/gLhnB5TH/IMG-7397.jpg"},
   {id: 148, hub:"RJR Hop Boss", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/wvQkCZ9", subLink:"https://gtraffic.io/Q09oAm6", img:"https://i.ibb.co/NgQFHp5v/IMG-7472.jpg"},
   {id: 149, hub:"Nights Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/rQ4C97v", subLink:"https://gtraffic.io/IA0r9vQ", img:"https://i.ibb.co/mF1PVBJW/IMG-7473.jpg"},
   {id: 150, hub:"Teddy Hub Kaitun", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/QHvNf9C", subLink:"https://gtraffic.io/Q9UAu0I", img:"https://i.ibb.co/KcDwZBdB/IMG-7494.jpg"},
@@ -1205,10 +1137,25 @@ const SCRIPTS = [
   {id: 165, hub:"Akkiwi", game:"Chop a Tree and Grow an Egg", c:"Tất Cả", link:"https://trafficso1.com/7wQ4vA2", subLink:"https://gtraffic.io/9cD1WQA", img:"https://i.ibb.co/Pv1nBxK7/IMG-7777.jpg"},
   {id: 166, hub:"Rift", game:"Build An Ai", c:"Tất Cả", link:"https://trafficso1.com/k9AQT4_", subLink:"https://gtraffic.io/XAQY179", img:"https://i.ibb.co/3YCG3MY4/IMG-7779.jpg"},
   {id: 167, hub:"Flow", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/h8QJAzG", subLink:"https://gtraffic.io/aIQ1KA9", img:"https://raw.githubusercontent.com/PainPH10/Cc3m/refs/heads/main/IMG_7800.jpeg"},
+  {id: 168, hub:"Teddy Hub Farm Bounty", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/AzQ1ONz", subLink:"https://gtraffic.io/viQAN_C", img:"https://i.ibb.co/FqJxSbZ0/IMG-7954.jpg"},
+  {id: 169, hub:"Xeno Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/QSG9AtO", subLink:"https://gtraffic.io/ISZ9QAC", img:"https://i.ibb.co/mFC2dHzp/IMG-7998.jpg"},
+  {id: 170, hub:"Yeager Hub Hop Boss", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/TGnbQ5A", subLink:"https://gtraffic.io/QTabhFA", img:"https://i.ibb.co/vxYRnnTF/IMG-8014.jpg"},
+  {id: 171, hub:"Lucious Hub Menu", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/yAQQYAA", subLink:"https://gtraffic.io/QnyPARY", img:"https://i.ibb.co/hJwfF8QK/IMG-8059.jpg"},
+  {id: 172, hub:"Yin Hub Hop Boss", game:"Blox Fruits", c:"Blox Fruits", link:"https://trafficso1.com/A1OTdQq", subLink:"https://gtraffic.io/Qbqh_Ad", img:"https://i.ibb.co/8LD8cdgb/IMG-8076.jpg"},
+  {id: 173, hub:"Project Abyss", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/NEQh-lA", subLink:"https://gtraffic.io/Afh1PQl", img:"https://i.ibb.co/HD80NbRt/IMG-8103.jpg"},
+  {id: 174, hub:"StarCrow Hub Pvp", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/jrQAHB1", subLink:"https://gtraffic.io/C4QBqjA", img:"https://i.ibb.co/7JCxqMjR/IMG-8226.jpg"},
+  {id: 175, hub:"Dyxnet Hub", game:"Shinobi Origins", c:"Tất Cả", link:"https://trafficso1.com/Q6yACo4", subLink:"https://gtraffic.io/oDQ96Ac", img:"https://i.ibb.co/FLr3MfwV/IMG-8280.jpg"},
+  {id: 176, hub:"BP Hub", game:"Fisch", c:"Fisch", link:"https://trafficso1.com/AQT1Dxi", subLink:"https://gtraffic.io/AQP-r1x", img:"https://i.ibb.co/3L97gcd/IMG-8326.jpg"},
+  {id: 177, hub:"MoonDiety", game:"OpenCraft", c:"Tất Cả", link:"https://trafficso1.com/Q5yrwAY", subLink:"https://gtraffic.io/DykA4YQ", img:"https://i.ibb.co/cjNkZ98/IMG-8338.jpg"},
+  {id: 178, hub:"Kyouki Hub", game:"Heavyweight Fishing", c:"Heavyweight Fishing", link:"https://trafficso1.com/K7rv1BQ", subLink:"https://gtraffic.io/Qs1mB31", img:"https://i.ibb.co/CK2VVMWF/IMG-8390.jpg"},
+  {id: 179, hub:"Spiritual_Gaming", game:"+1 Animal Rampage", c:"Tất Cả", link:"https://trafficso1.com/S5QBS0G", subLink:"https://gtraffic.io/Q_GB5Qc", img:"https://i.ibb.co/JwGXPhkh/IMG-8412.jpg"},
 ];
 
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } }
 shuffle(SCRIPTS);
+SCRIPTS.forEach(s => {
+  if (s.subLink && s.subLink.trim()) [s.link, s.subLink] = [s.subLink, s.link];
+});
 
 const dotColors = ['#d4ff00', '#ff5a36', '#38bdf8', '#ffcc00', '#a78bfa', '#4ade80'];
 const $ = id => document.getElementById(id);
@@ -1216,9 +1163,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 let cat = 'Tất Cả';
 let sub = '', subOpen = false;
 const SUBS = [
-  { k: 'kaitun', label: 'Kaitun',      test: h => h.includes('kaitun') },
-  { k: 'bounty', label: 'Farm Bounty', test: h => h.includes('farm bounty') },
-  { k: 'nhattrai', label: 'Nhặt Trái',  test: h => h.normalize('NFC').includes('nhặt trái') }
+  { k: 'kaitun',   label: 'Kaitun',          test: h => h.includes('kaitun') },
+  { k: 'bounty',   label: 'Farm Bounty',     test: h => h.includes('farm bounty') },
+  { k: 'nhattrai', label: 'Nhặt Trái',       test: h => h.normalize('NFC').includes('nhặt trái') },
+  { k: 'fullmenu', label: 'Full Menu',       test: h => h.includes('menu') },
+  { k: 'hopboss',  label: 'Hop Server Boss', test: h => h.includes('hop boss') }
 ];
 function subMatch(s){
   if (cat !== 'Blox Fruits' || !subOpen || !sub) return true;
@@ -1273,13 +1222,6 @@ function render(){
   $('tags').innerHTML = cats.map((c, i) => {
     const on = c === cat ? 'on' : '';
     const dot = `<span class="dot" style="background:${dotColors[i % dotColors.length]}"></span>`;
-    if (c === 'Blox Fruits') {
-      const open = subOpen && cat === c;
-      return `<div class="tab-group ${on}">
-        <button class="tab-main ${on}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>
-        <button class="tab-caret ${on}" onclick="toggleSub()" aria-label="Hiện tab con Kaitun và Farm Bounty" aria-expanded="${open}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>`;
-    }
     return `<button class="${on}" onclick="changeCat('${c}')">${dot}${esc(c)}</button>`;
   }).join('');
 
@@ -1333,11 +1275,24 @@ function render(){
   $('pagination').innerHTML = pb;
 }
 
-function changeCat(c){ cat = c; sub = ''; if (c !== 'Blox Fruits') subOpen = false; currentPage = 1; render(); hideSuggestions(); }
-function toggleSub(){
-  if (cat === 'Blox Fruits' && subOpen) { subOpen = false; sub = ''; }
-  else { cat = 'Blox Fruits'; subOpen = true; sub = ''; }
-  currentPage = 1; render(); hideSuggestions();
+function changeCat(c){
+  if (c === 'Blox Fruits') {
+    if (cat === 'Blox Fruits') {
+      subOpen = !subOpen;
+      if (!subOpen) sub = '';
+    } else {
+      cat = 'Blox Fruits';
+      subOpen = true;
+      sub = '';
+    }
+  } else {
+    cat = c;
+    sub = '';
+    subOpen = false;
+  }
+  currentPage = 1;
+  render();
+  hideSuggestions();
 }
 function pickSub(k){ sub = (sub === k) ? '' : k; currentPage = 1; render(); }
 function changePage(p){ currentPage = p; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -1374,6 +1329,7 @@ function pickSuggestion(idx){
   if (!it) return;
   inputEl.value = it.label;
   cat = 'Tất Cả'; currentPage = 1;
+  sub = ''; subOpen = false;
   render(); hideSuggestions(); inputEl.blur();
 }
 
@@ -1387,7 +1343,7 @@ function highlightSuggestion(i){
 
 let renderTimeout;
 inputEl.addEventListener('input', () => {
-  if (inputEl.value.trim() !== '') cat = 'Tất Cả';
+  if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; subOpen = false; }
   currentPage = 1;
   clearTimeout(renderTimeout);
   renderTimeout = setTimeout(render, 150);
@@ -1396,7 +1352,7 @@ inputEl.addEventListener('input', () => {
 
 inputEl.addEventListener('keydown', e => {
   if (!sugBox.classList.contains('show')) {
-    if (e.key === 'Enter' && inputEl.value.trim() !== '') { cat = 'Tất Cả'; currentPage = 1; render(); }
+    if (e.key === 'Enter' && inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; subOpen = false; currentPage = 1; render(); }
     return;
   }
   if (e.key === 'ArrowDown') { e.preventDefault(); highlightSuggestion(sugActiveIdx + 1); }
@@ -1404,12 +1360,12 @@ inputEl.addEventListener('keydown', e => {
   else if (e.key === 'Enter') {
     e.preventDefault();
     if (sugActiveIdx >= 0) pickSuggestion(sugActiveIdx);
-    else { if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; currentPage = 1; render(); } hideSuggestions(); }
+    else { if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; subOpen = false; currentPage = 1; render(); } hideSuggestions(); }
   } else if (e.key === 'Escape') hideSuggestions();
 });
 
 $('go').addEventListener('click', () => {
-  if (inputEl.value.trim() !== '') cat = 'Tất Cả';
+  if (inputEl.value.trim() !== '') { cat = 'Tất Cả'; sub = ''; subOpen = false; }
   currentPage = 1; render(); hideSuggestions();
 });
 document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) hideSuggestions(); });
